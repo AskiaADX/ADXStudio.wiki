@@ -14,6 +14,5 @@ This is the Windows desktop IDE to create and/or edit ADCs (Askia Design Control
 
 Open [PowerShell](https://msdn.microsoft.com/en-us/dd742419) as Administrator and browse to the local ADXStudio repository. There, run the following commands:
 
-<pre>npm update
-<br>
-electron app/main.js</pre>
+<pre>npm update</pre>
+<pre>electron app/main.js</pre>
