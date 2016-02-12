@@ -11,5 +11,5 @@
 ## "Recommendations":Master-Page-Recommendations
 # "Theme":Theme
 # "Generation Rules":Generation-Rules
-# "Generate Askia HTML Inputs":Askia-HTML-Inputss
+# "Generate Askia HTML Inputs":Askia-HTML-Inputs
 # "Unit tests":Unit-Tests
