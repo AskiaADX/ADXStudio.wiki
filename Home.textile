@@ -6,7 +6,7 @@ We've made a lot of improvements on the way we generate pages in "askiadesign":h
 
 After years and years trying to make Design more open, more flexible, more... we have just succeeded in creating something that looks like this:
 
-!{width:600px;}../gruyere.jpg!
+!{width:600px;}/gruyere.jpg!
 
 The approach we are using since now was:
 
