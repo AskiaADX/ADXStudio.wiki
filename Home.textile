@@ -61,9 +61,9 @@ h2. Table of contents
 # "Definition":Definition
 # "Structure":Structure
 # "Manifest":Manifest
-# "Master Page":master_page.textile
-# "Master Page - Recommendations":master_page_recommendations.textile
-# "Theme":theme.textile
-# "Generation Rules":generation_rules.textile
-# "Generate Askia HTML Inputs":askia_html_inputs.textile
-# "Unit tests":unit_tests.textile
+# "Master Page":Master-Page
+# "Master Page - Recommendations":Master-Page-Recommendations
+# "Theme":Theme
+# "Generation Rules":Generation-Rules
+# "Generate Askia HTML Inputs":Askia-HTML-Inputss
+# "Unit tests":Unit-Tests
