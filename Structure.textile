@@ -102,7 +102,7 @@ For ADPs, at least one master page is required under the @Resources@/@Dynamic@ f
 
 A master page is a regular HTML page with custom Askia tags and AskiaScript to make it dynamic.
 
-Also see: "Master page":master_page.textile
+Also see: "Master page":Master-Page
 
 h3. Static directory
 
@@ -145,7 +145,7 @@ h3. Units directory
 
 This directory is use by the ADX unit test engine (ADXShell).
 
-It should contains "unit tests xml files":unit_tests.textile.
+It should contains "unit tests xml files":Unit-Tests.
 
 The ADX unit test engine allows developers to fake a context (survey, properties, browser), run the rendering engine and assert against output.
 
@@ -154,7 +154,7 @@ This unit-test tool implements the "Test design pattern AAA (Arrange, Act, Asser
 
 The unit tests could also be run in ADXStudio trough the menu @Tools &gt; Validation@
 
-Also see: "Unit tests":unit_tests.textile
+Also see: "Unit tests":Unit-Tests
 
 h3. Fixtures directory
 
@@ -167,7 +167,7 @@ For examples:
 * Create a fixture file Firefox.xml which fake a Firefox browser
 * ...
 
-Also see: "Unit tests":unit_tests.textile, "Unit tests - Fixtures Section":unit_tests.textile#fixtures-section
+Also see: "Unit tests":Unit-Tests, "Unit tests - Fixtures Section":Unit-Tests#fixtures-section
 
 h3. Cases directory
 
@@ -185,7 +185,7 @@ For example, let's imagine an ADC with two outputs: @fallback@ / @withJavascript
 * "all outputs with numeric question"
 * "all outputs with all questions"
 
-Also see: "Unit tests":unit_tests.textile, "Unit tests - Cases Section":unit_tests.textile#cases-section
+Also see: "Unit tests":Unit-Tests, "Unit tests - Cases Section":Unit-Tests#cases-section
 
 h2. Preview.png
 
