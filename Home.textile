@@ -60,7 +60,7 @@ h2. Table of contents
 
 # "Definition":Definition
 # "Structure":Structure
-# "Manifest":manifest.textile
+# "Manifest":Manifest
 # "Master Page":master_page.textile
 # "Master Page - Recommendations":master_page_recommendations.textile
 # "Theme":theme.textile
