@@ -59,7 +59,7 @@ Cardinality:
 h2. Table of contents
 
 # "Definition":Definition
-# "Structure":structure.textile
+# "Structure":Structure
 # "Manifest":manifest.textile
 # "Master Page":master_page.textile
 # "Master Page - Recommendations":master_page_recommendations.textile
