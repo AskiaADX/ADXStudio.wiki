@@ -1,12 +1,13 @@
 # "Definition":Definition
 # "Structure":Structure
 # "Manifest":Manifest
-## "Manifest Root":Manifest-Root
-## "Manifest Info":Manifest-Info
-## "Manifest Outputs":Manifest-Outputs
-## "Manifest Properties":Manifest-Properties
+## "Root":Manifest-Root
+## "Info":Manifest-Info
+## "Outputs":Manifest-Outputs
+## "Properties":Manifest-Properties
+## "Functions":Manifest-Functions
 # "Master Page":Master-Page
-# "Master Page - Recommendations":Master-Page-Recommendations
+## "Recommendations":Master-Page-Recommendations
 # "Theme":Theme
 # "Generation Rules":Generation-Rules
 # "Generate Askia HTML Inputs":Askia-HTML-Inputss
