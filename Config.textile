@@ -1,28 +1,28 @@
-h1. Manifest
+h1. Config
 
-The @Manifest.xml@ file (older Config.xml) is the main reference of the ADX.
+The @config.xml@ file is the main reference of the ADX.
 
 It contains all metadata, public/private properties and generation rules.
 It must be available at the root of the ADX file structure.
 
-The schema of @manifest.xml@ is defined by the "ADCManifest.xsd":http://www.askia.com/Downloads/dev/schemas/adc2.1/ADCManifest.xsd file for ADC and "ADPManifest.xsd":http://www.askia.com/Downloads/dev/schemas/adp1.0/ADPManifest.xsd file for ADP.
+The schema of @config.xml@ is defined by the "ADCSchema.xsd":http://www.askia.com/Downloads/dev/schemas/adc2.1/ADCSchema.xsd file for ADC and "ADPSchema.xsd":http://www.askia.com/Downloads/dev/schemas/adp1.0/ADPSchema.xsd file for ADP.
 
-The root node of Manifest.xml is:
+The root node of Config.xml is:
 
-*"&lt;page&gt;":Manifest-Root#page--control* *%{background:orange;color:#222;padding:0 10px;}ADP only%*
+*"&lt;page&gt;":Config-Root#page--control* *%{background:orange;color:#222;padding:0 10px;}ADP only%*
 !ADTSchemaOverview.png!
 
 ---
 
-*"&lt;control&gt;":Manifest-Root#page--control* *%{background:green;color:white;padding:0 10px;}ADC only%*
+*"&lt;control&gt;":Config-Root#page--control* *%{background:green;color:white;padding:0 10px;}ADC only%*
 !ADCSchemaOverview.png!
 
-Both manifest contains 4 parts:
+Both config contains 4 parts:
 
-* "The meta information: &lt;info&gt;":Manifest-Info
-* "The available outputs: &lt;outputs&gt;":Manifest-Outputs
-* "The properties for the end-user configuration: &lt;properties&gt;":Manifest-Properties
-* "List all available AskiaScript functions: &lt;functions&gt;":Manifest-Functions
+* "The meta information: &lt;info&gt;":Config-Info
+* "The available outputs: &lt;outputs&gt;":Config-Outputs
+* "The properties for the end-user configuration: &lt;properties&gt;":Config-Properties
+* "List all available AskiaScript functions: &lt;functions&gt;":Config-Functions
 
 h2. Notes about the type format used in the XML
 
