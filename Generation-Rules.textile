@@ -18,11 +18,11 @@ This section describes the rules applied by the system to generate the ADX outpu
 
 h2. Output selection rules
 
-During the run-time, the system will evaluate the "&lt;condition&gt;":Manifest-Outputs#condition for each "&lt;output&gt;":Manifest-Outputs#output in the order it is defined.
+During the run-time, the system will evaluate the "&lt;condition&gt;":Config-Outputs#condition for each "&lt;output&gt;":Config-Outputs#output in the order it is defined.
 
-Once one "&lt;condition&gt;":Manifest-Outputs#condition is evaluated to @True@, then the system break the evaluation and used the "&lt;output&gt;":Manifest-Outputs#output associated with the  "&lt;condition&gt;":Manifest-Outputs#condition.
+Once one "&lt;condition&gt;":Config-Outputs#condition is evaluated to @True@, then the system break the evaluation and used the "&lt;output&gt;":Config-Outputs#output associated with the  "&lt;condition&gt;":Config-Outputs#condition.
 
-If none of the "&lt;condition&gt;":Manifest-Outputs#condition is evaluated to @True@ then the system will use the "&lt;output&gt;":Manifest-Outputs#output where the _id_ matches the _defaultOutput_ attribute of the "&lt;outputs&gt;":Manifest-Outputs#outputs  root element.
+If none of the "&lt;condition&gt;":Config-Outputs#condition is evaluated to @True@ then the system will use the "&lt;output&gt;":Config-Outputs#output where the _id_ matches the _defaultOutput_ attribute of the "&lt;outputs&gt;":Config-Outputs#outputs  root element.
 
 *Examples:*
 
@@ -75,13 +75,13 @@ Be careful, all  RTF-like documents are considered binary, this includes MS Word
 All other files are considered binary.
 
 The ADX engine has built-in routines to manage common web contents (JavaScript, CSS, images, video, audio, flash).
-All others non-managed contents require the usage of the "&lt;yield&gt;":Manifest-Outputs#yield or must have the attribute _position_ set to _"none"_.
+All others non-managed contents require the usage of the "&lt;yield&gt;":Config-Outputs#yield or must have the attribute _position_ set to _"none"_.
 
 "↑ Top of page ↑":#generation-rules
 
 h2. Text content rules
 
-"&lt;content type=&quot;text&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;text&quot;&gt;":Config-Outputs#content
 
 Text based content which doesn't have a special insertion, it will be inserted as it is.
 It is commonly use with the file extension *.txt, *.xml, *.json etc ....
@@ -90,13 +90,13 @@ It is commonly use with the file extension *.txt, *.xml, *.json etc ....
 
 * could be "static", "share" or "dynamic"
 * must be associated with a text file.
-* doesn't allow the usage of "&lt;attribute&gt;":Manifest-Outputs#attribute
+* doesn't allow the usage of "&lt;attribute&gt;":Config-Outputs#attribute
 
 "↑ Top of page ↑":#generation-rules
 
 h3. HTML content rules
 
-"&lt;content type=&quot;html&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;html&quot;&gt;":Config-Outputs#content
 
 Text-based content which doesn't have a special insertion, it will be inserted as it is.
 
@@ -105,13 +105,13 @@ Text-based content which doesn't have a special insertion, it will be inserted a
 * could be "static", "share" or "dynamic"
 * must be associated with text-based file
 * should be associated with an html file (*.html, *.htm).
-* doesn't allow the usage of "&lt;attribute&gt;":Manifest-Outputs#attribute
+* doesn't allow the usage of "&lt;attribute&gt;":Config-Outputs#attribute
 
 "↑ Top of page ↑":#generation-rules
 
 h3. Javascript content rules
 
-"&lt;content type=&quot;javascript&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;javascript&quot;&gt;":Config-Outputs#content
 
 Text based content which have special insertions, according to his _mode_.
 We recommend to set his _position_ to _`head`_ or _`foot`_, other positions are legals but not recommended.
@@ -121,7 +121,7 @@ We recommend to set his _position_ to _`head`_ or _`foot`_, other positions are 
 * could be "static", "share" or "dynamic"
 * must be associated with text-based file
 * should be associated with a javascript file (*.js)
-* allow the usage of the "&lt;attribute&gt;":Manifest-Outputs#attribute , when no "&lt;yield&gt;":Manifest-Outputs#yield  is specified.
+* allow the usage of the "&lt;attribute&gt;":Config-Outputs#attribute , when no "&lt;yield&gt;":Config-Outputs#yield  is specified.
 
 When "static" or "share", it produces the following code:
 
@@ -135,7 +135,7 @@ When "dynamic", it produces the following code:
 
 h3. CSS content rules
 
-"&lt;content type=&quot;css&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;css&quot;&gt;":Config-Outputs#content
 
 Text based content which have special insertions, according to his _mode_.
 We recommend to set his _position_ to _`head`_, other positions are authorised but not recommended.
@@ -145,7 +145,7 @@ We recommend to set his _position_ to _`head`_, other positions are authorised b
 * could be "static", "share" or "dynamic"
 * must be associated with a text-based file
 * should be associated with a CSS file (*.css)
-* allow the usage of the "&lt;attribute&gt;":Manifest-Outputs#attribute , when no "&lt;yield&gt;":Manifest-Outputs#yield  is specified.
+* allow the usage of the "&lt;attribute&gt;":Config-Outputs#attribute , when no "&lt;yield&gt;":Config-Outputs#yield  is specified.
 
 When "static" or "share", it produces the following code:
 
@@ -159,7 +159,7 @@ When "dynamic", it produces the following code:
 
 h2. Binary content rules
 
-"&lt;content type=&quot;binary&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;binary&quot;&gt;":Config-Outputs#content
 
 Binary-based content which doesn't have a special insertion.
 
@@ -167,14 +167,14 @@ Binary-based content which doesn't have a special insertion.
 
 * must be "static" or "share"
 * should be associated with a binary file.
-* doesn't allow the usage of "&lt;attribute&gt;":Manifest-Outputs#attribute.
-* require the usage of the "&lt;yield&gt;":Manifest-Outputs#yield or the _position_ set to "none".
+* doesn't allow the usage of "&lt;attribute&gt;":Config-Outputs#attribute.
+* require the usage of the "&lt;yield&gt;":Config-Outputs#yield or the _position_ set to "none".
 
 "↑ Top of page ↑":#generation-rules
 
 h3. Image content rules
 
-"&lt;content type=&quot;image&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;image&quot;&gt;":Config-Outputs#content
 
 Binary-based content which have a special insertion.
 We recommend to set his _position_ to _`none`_, _`placeholder`_ or _`foot`_, other positions are legals but not recommended.
@@ -183,7 +183,7 @@ We recommend to set his _position_ to _`none`_, _`placeholder`_ or _`foot`_, oth
 
 * must be "static" or "share"
 * must be associated with an image file (*.jpg, *.jpeg, *.png, *.gif ...).
-* allow the usage of the "&lt;attribute&gt;":Manifest-Outputs#attribute , when no "&lt;yield&gt;":Manifest-Outputs#yield  is specified.
+* allow the usage of the "&lt;attribute&gt;":Config-Outputs#attribute , when no "&lt;yield&gt;":Config-Outputs#yield  is specified.
 
 It produces the following code:
 
@@ -193,7 +193,7 @@ It produces the following code:
 
 h3. Video content rules
 
-"&lt;content type=&quot;video&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;video&quot;&gt;":Config-Outputs#content
 
 Binary-based content which have a special insertion.
 We recommend to set his _position_ to _`none`_, _`placeholder`_ or _`foot`_, other positions are legals but not recommended.
@@ -202,7 +202,7 @@ We recommend to set his _position_ to _`none`_, _`placeholder`_ or _`foot`_, oth
 
 * must be "static" or "share"
 * must be associated with a video file (*.ogv, *.ogg, *.mp4, *.webm ...)
-* allow the usage of the "&lt;attribute&gt;":Manifest-Outputs#attribute , when no "&lt;yield&gt;":Manifest-Outputs#yield  is specified.
+* allow the usage of the "&lt;attribute&gt;":Config-Outputs#attribute , when no "&lt;yield&gt;":Config-Outputs#yield  is specified.
 
 It produces the following code:
 
@@ -212,7 +212,7 @@ It produces the following code:
 
 h3. Audio content rules
 
-"&lt;content type=&quot;audio&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;audio&quot;&gt;":Config-Outputs#content
 
 Binary-based content which have a special insertion.
 We recommend to set his _position_ to _`none`_, _`placeholder`_ or _`foot`_, other positions are legals but not recommended.
@@ -221,7 +221,7 @@ We recommend to set his _position_ to _`none`_, _`placeholder`_ or _`foot`_, oth
 
 * must be "static" or "share"
 * must be associated with an audio file (*.ogv, *.ogg, *.mp3, *.wav ...)
-* allow the usage of the "&lt;attribute&gt;":Manifest-Outputs#attribute , when no "&lt;yield&gt;":Manifest-Outputs#yield is specified.
+* allow the usage of the "&lt;attribute&gt;":Config-Outputs#attribute , when no "&lt;yield&gt;":Config-Outputs#yield is specified.
 
 It produces the following code:
 
@@ -231,7 +231,7 @@ It produces the following code:
 
 h3. Flash content rules
 
-"&lt;content type=&quot;flash&quot;&gt;":Manifest-Outputs#content
+"&lt;content type=&quot;flash&quot;&gt;":Config-Outputs#content
 
 Binary-based content which have a special insertion. We recommend to set his _position_ to _`none`_, _`placeholder`_ or _`foot`_, other positions are legals but not recommended.
 
@@ -239,7 +239,7 @@ Binary-based content which have a special insertion. We recommend to set his _po
 
 * must be "static" or "share"
 * must be associated with a Adobe Flash file (*.swf)
-* doesn't allow the usage of "&lt;attribute&gt;":Manifest-Outputs#attribute , prefer the usage of "&lt;yield&gt;":Manifest-Outputs#yield instead.
+* doesn't allow the usage of "&lt;attribute&gt;":Config-Outputs#attribute , prefer the usage of "&lt;yield&gt;":Config-Outputs#yield instead.
 
 It produces the following code:
 
@@ -263,9 +263,9 @@ It produces the following code:
 
 h2. Content attributes rules
 
-Except for _"text"_, _"binary"_, _"html"_ and _"flash"_ content type, all other contents accept the overload of attributes of the auto-generated tag using the "&lt;attribute&gt; element":Manifest-Outputs#attribute.
+Except for _"text"_, _"binary"_, _"html"_ and _"flash"_ content type, all other contents accept the overload of attributes of the auto-generated tag using the "&lt;attribute&gt; element":Config-Outputs#attribute.
 
-If "&lt;yield&gt; element":Manifest-Outputs#yield is present all "&lt;attribute&gt; element":Manifest-Outputs#attribute are ignored.
+If "&lt;yield&gt; element":Config-Outputs#yield is present all "&lt;attribute&gt; element":Config-Outputs#attribute are ignored.
 
 In most cases, the system allows the overwrite of auto-generated attributes expect the one which specified the target file.
 Below the table of the HTML attributes generated by the system with the indication about the ability to overwrite:
@@ -290,9 +290,9 @@ This rule is specific for questions in a loop.
 The ADC is responsible of the generation of controls, it may indicate to the rendering engine how many loop iterations it could managed for each output.
 For example the ADC could manage an infinite number of iterations on desktop device, a maximum of 10 iterations on tablets and only 1 iteration at a time on mobile devices.
 
-The user could also indicate the maximum number of iterations he wants to display on the page using the property _askia-maxIterations_ ("&lt;property xsi:type=&quot;askiaProperty&quot; id=&quot;askia-maxIterations&quot;&gt;":Manifest-Properties#property-xsitypeaskiaproperty-askia-maxiterations).
+The user could also indicate the maximum number of iterations he wants to display on the page using the property _askia-maxIterations_ ("&lt;property xsi:type=&quot;askiaProperty&quot; id=&quot;askia-maxIterations&quot;&gt;":Config-Properties#property-xsitypeaskiaproperty-askia-maxiterations).
 
-The system will take the minimum value between the attribute _maxIterations_ of the "&lt;output&gt;":Manifest-Outputs#output and the value specified by the user through the property _askia-maxIterations_ ("&lt;property xsi:type=&quot;askiaProperty&quot; id=&quot;askia-maxIterations&quot;&gt;":Manifest-Properties#property-xsitypeaskiaproperty-askia-maxiterations).
+The system will take the minimum value between the attribute _maxIterations_ of the "&lt;output&gt;":Config-Outputs#output and the value specified by the user through the property _askia-maxIterations_ ("&lt;property xsi:type=&quot;askiaProperty&quot; id=&quot;askia-maxIterations&quot;&gt;":Config-Properties#property-xsitypeaskiaproperty-askia-maxiterations).
 
 Because several questions could be merged into the same page, the rendering engine will generate expected iterations and stop immediately.
 All following pages will generate all other expected iterations until the engine reaches the latest iteration, then it generates all remaining controls merged into the same page.

@@ -1,12 +1,12 @@
 # "Home":Home
 # "Definition":Definition
 # "Structure":Structure
-# "Manifest":Manifest
-## "Root":Manifest-Root
-## "Info":Manifest-Info
-## "Outputs":Manifest-Outputs
-## "Properties":Manifest-Properties
-## "Functions":Manifest-Functions
+# "Config":Config
+## "Root":Config-Root
+## "Info":Config-Info
+## "Outputs":Config-Outputs
+## "Properties":Config-Properties
+## "Functions":Config-Functions
 # "Master Page":Master-Page
 ## "Recommendations":Master-Page-Recommendations
 # "Theme":Theme

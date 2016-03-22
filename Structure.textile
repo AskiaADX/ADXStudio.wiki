@@ -13,22 +13,21 @@ Tests\
    |_ Fixtures\
    |_ Units\
 CHANGELOG.txt
-Manifest.xml
+Config.xml
 Preview.png
 Readme.md</code></pre>
 
-*NOTA:* *%{background:#444;color:white;padding:0 10px;}2.1.0%*
+*NOTA:*
 
-* The @Config.xml@ from ADC 2.0 has been renamed @Manifest.xml@ but both are accepted.
-* The rendering engine only use the @Manifest.xml@ and the @Resources@ directories, all other items are ignore.
+* The rendering engine only use the @Config.xml@ and the @Resources@ directories, all other items are ignore.
 
-h2. Manifest.xml
+h2. Config.xml
 
-The Manifest.xml (or Confix.xml) is the main reference of the ADX.
+The Config.xml is the main reference of the ADX.
 
 It contains all meta-data, defines the public/private properties and the generation rules.
 
-Also see: "Manifest":Manifest
+Also see: "Config":Config
 
 h2. Resources directory
 
@@ -199,4 +198,4 @@ h2. Others files and directories
 
 All others files and directories are ignored by the rendering engine. Developers are free to add additional items such as: Help, Tools, Specs, ...
 
-*"&lt;&lt; Definition":Definition* | *"Manifest &gt;&gt;":Manifest*
+*"&lt;&lt; Definition":Definition* | *"Config &gt;&gt;":Config*

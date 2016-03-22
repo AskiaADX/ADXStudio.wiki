@@ -384,4 +384,4 @@ h3. Fixed generation with response block
     </table>
 </div></code></pre>
 
-*"&lt;&lt; Manifest - Functions":Manifest-Functions* |  *"Master Page - Recommendations &gt;&gt;":Master-Page-Recommendations*
+*"&lt;&lt; Config - Functions":Config-Functions* |  *"Master Page - Recommendations &gt;&gt;":Master-Page-Recommendations*

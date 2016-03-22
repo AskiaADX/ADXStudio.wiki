@@ -5,7 +5,7 @@ A condition could be specified for each output to make it alternative.
 
 * Require
 * [1 ]
-* Parent node: "&lt;page&gt;":Manifest-Root#page--control, "&lt;control&gt;":Manifest-Root#page--control
+* Parent node: "&lt;page&gt;":Config-Root#page--control, "&lt;control&gt;":Config-Root#page--control
 * Child nodes: "&lt;output&gt;":#output
 
 *Also see*
@@ -65,7 +65,7 @@ h3. Attributes
 |id|true|"xsd:NCName":http://www.schemacentral.com/sc/xsd/t-xsd_NCName.html|Unique identifier of the current output.|
 |masterPage *%{background:orange;color:#222;padding:0 10px;}ADP only%*|true| "xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html| Indicates the name of the file in the dynamic folder that will be used as a master page. |
 |defaultGeneration|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Indicates if the system must generate or not the default controls. (default false)|
-|maxIterations *%{background:green;color:white;padding:0 10px;}ADC only%*|false|"numberPattern":Manifest#2-number-pattern|Only take in account for question(s) inside a loop.
+|maxIterations *%{background:green;color:white;padding:0 10px;}ADC only%*|false|"numberPattern":Config#2-number-pattern|Only take in account for question(s) inside a loop.
 Indicates the maximum of iterations that could be managed by the ADC.
 If a finite bound value is set, the engine will produce all expected iterations and stop immediately.
 The next page will generate all other expected iterations until the engine reach the latest iteration, then it generate all remain controls merged into the same page|
@@ -274,4 +274,4 @@ It could embed AskiaScript to make it dynamic, it gives much more control about 
    </yield>
 </content></code></pre>
 
-*"&lt;&lt; Manifest - Info":Manifest-Info* | *"Manifest - Properties &gt;&gt;":Manifest-Properties*
+*"&lt;&lt; Config - Info":Config-Info* | *"Config - Properties &gt;&gt;":Config-Properties*

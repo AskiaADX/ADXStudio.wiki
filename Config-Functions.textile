@@ -6,7 +6,7 @@ Enumerates AskiaScript functions that could be use everywhere in the current ADX
 
 * Optional
 * [0..1]
-* Parent node: "&lt;page&gt;":Manifest-Root#page--control, "&lt;control&gt;":Manifest-Root#page--control
+* Parent node: "&lt;page&gt;":Config-Root#page--control, "&lt;control&gt;":Config-Root#page--control
 
 <pre><code class="xml"><functions><![CDATA[
 ''' Get value of the property as number
@@ -78,4 +78,4 @@ Produce:
    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#0000ff', endColorstr='#dddddd',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
 }</code></pre>
 
-*"&lt;&lt; Manifest - Properties":Manifest-Properties* | *"Master Page &gt;&gt;":Master-Page*
+*"&lt;&lt; Config - Properties":Config-Properties* | *"Master Page &gt;&gt;":Master-Page*
