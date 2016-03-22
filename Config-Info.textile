@@ -4,7 +4,7 @@ Meta-information of the ADX.
 
 * Require
 * [1 ]
-* Parent node: "&lt;page&gt;":Manifest-Root#page--control, "&lt;control&gt;":Manifest-Root#page--control
+* Parent node: "&lt;page&gt;":Config-Root#page--control, "&lt;control&gt;":Config-Root#page--control
 * Child nodes: "&lt;name&gt;":#name, "&lt;guid&gt;":#guid, "&lt;version&gt;":#version,
 "&lt;date&gt;":#date, "&lt;description&gt;":#description, "&lt;company&gt;":#company, "&lt;author&gt;":#author,
 "&lt;site&gt;":#site, "&lt;helpURL&gt;":#helpurl, "&lt;style&gt;":#style, "&lt;categories&gt;":#categories, "&lt;constraints&gt;":#constraints
@@ -78,7 +78,7 @@ h2. &lt;version&gt;
 
 Version of the ADX.
 
-* "Legal version number (1)":Manifest#1-legal-version-number
+* "Legal version number (1)":Config#1-legal-version-number
 * Require
 * [1 ]
 * Parent node: "&lt;info&gt;":#info
@@ -259,8 +259,8 @@ Using constraint on questions:
 Using constraint on responses:
 
 {background:#007dc5; color:white}. |Attribute name|Require|Type|Description|
-|min|false|"numberPattern":Manifest#2-number-pattern|Indicates the minimum of allowed responses. (default '*').|
-|max|false|"numberPattern":Manifest#2-number-pattern|Indicates the maximum of allowed responses. (default '*').|
+|min|false|"numberPattern":Config#2-number-pattern|Indicates the minimum of allowed responses. (default '*').|
+|max|false|"numberPattern":Config#2-number-pattern|Indicates the maximum of allowed responses. (default '*').|
 
 Using constraint on controls:
 
@@ -279,4 +279,4 @@ Using constraint on controls:
 </constraints></code></pre>
 
 
-*"&lt;&lt; Manifest - Root":Manifest-Root* | *"Manifest - Outputs &gt;&gt;":Manifest-Outputs*
+*"&lt;&lt; Config - Root":Config-Root* | *"Config - Outputs &gt;&gt;":Config-Outputs*
