@@ -14,8 +14,8 @@ Meta-information of the ADX.
 <control xmlns="http://www.askia.com/ADCSchema"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://www.askia.com/ADCSchema http://www.askia.com/Downloads/dev/schemas/adc2.0/Config.xsd"
-         version="2.0.0"
-         askiaCompat="5.3.3">
+         version="2.1.0"
+         askiaCompat="5.4.2">
 
   <info>
     <name>Gender</name>
@@ -23,15 +23,10 @@ Meta-information of the ADX.
     <version>2</version>
     <date>2012-03-05</date>
     <description>Display a user friendly control to select the gender of the respondent</description>
-    <categories>
-      <category>Gender</category>
-      <category>Closed</category>
-    </categories>
     <author>Jerome Duparc, Mamadou Sy</author>
     <company>Askia SAS</company>
     <helpURL>http://dev.askia.com</helpURL>
     <site>http://www.askia.com</site>
-    <style width="400" height="300"/>
     <constraints>
       <constraint on="questions" single="true" />
       <constraint on="controls" label="true" responseblock="true" />
