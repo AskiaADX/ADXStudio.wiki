@@ -96,13 +96,13 @@ This file must be on the survey and accessible in the ../Resources/[Survey name]
 *_question_*
 Property as question.
 Indicate other question that could be managed by the current ADC|Type of the property|
-|mode|false|Enumeration based on "xsd:NCName":http://www.schemacentral.com/sc/xsd/t-xsd_NCName.html
+|mode |false|Enumeration based on "xsd:NCName":http://www.schemacentral.com/sc/xsd/t-xsd_NCName.html
 *_static_*
 Value which could not contains AskiaScript code.
 *_dynamic_*
 Value which could contains AskiaScript code.
 Using the dynamic value, the _min_, _max_, _decimal_, _pattern_, _fileExtension_ attributes will be verified at the runtime.
-If the AskiaScript code evaluated produce an invalid value then the default value will be used instead.|Indicates that the value of the property could embed AskiaScript code (default is 'static')|
+If the AskiaScript code evaluated produce an invalid value then the default value will be used instead.|Indicates that the value of the property could embed AskiaScript code (default is 'dynamic')|
 |visible|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Indicate if the property is visible by the user in the interface (private property, default it's true)|
 |require|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Indicate that a value is require for this property. (default true)|
 
