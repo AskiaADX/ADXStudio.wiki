@@ -181,6 +181,13 @@ h3. Attributes
 
 h2. &lt;categories&gt;
 
+*%{background:green;color:white;padding:0 10px;}ADC only%*
+
+*%{background:#c0392b;color:white;padding:0 10px;}Deprecated%*
+*This features will be drop in the next version. Please avoid it's usage*
+
+*The system will organise the ADC using the constraints on question*
+
 List the categories of the ADX.
 
 * "Collection of &lt;category&gt;":#category
@@ -195,6 +202,13 @@ List the categories of the ADX.
 </categories></code></pre>
 
 h2. &lt;category&gt;
+
+*%{background:green;color:white;padding:0 10px;}ADC only%*
+
+*%{background:#c0392b;color:white;padding:0 10px;}Deprecated%*
+*This features will be drop in the next version. Please avoid it's usage*
+
+*The system will organise the ADC using the constraints on question*
 
 Freeform text which indicates the category of the ADX.
 This is used to sort and search an ADX in the ADXs library.
