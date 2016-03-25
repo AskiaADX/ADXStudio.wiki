@@ -1,6 +1,6 @@
 h1. &lt;functions&gt;
 
-*%{background:#444;color:white;padding:0 10px;}2.1.0%*
+*%{background:#444;color:white;padding:0 10px;}Proposals for 2.2.0%*
 
 Enumerates AskiaScript functions that could be use everywhere in the current ADX.
 
