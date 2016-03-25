@@ -166,7 +166,7 @@ h3. Attributes
 
 {background:#007dc5; color:white}. |Attribute name|Require|Type|Description|
 |-_theme_-
-*DEPRECATED IN THIS VERSION*|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|*%{background:#444;color:white;padding:0 10px;}Renamed in 2.1.0%*
+*DEPRECATED IN THIS VERSION*|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|*%{background:#444;color:white;padding:0 10px;}DEPRECATED IN THIS VERSION%*
 *This feature has been dropped and no more allowed*|
 
 h2. &lt;options&gt;
@@ -213,9 +213,7 @@ All system properties id is a reserved identifier which could not be used in the
 |xsi:type|true|"xsd:QName":http://www.schemacentral.com/sc/xsd/t-xsd_QName.html|Must always be "askiaProperty" for the reserved askia property.
 Also see:"&lt;property xsi:type=&quot;standardProperty&quot;&gt;":#property-xsitypestandardproperty |
 |id|true|Enumeration based on "xsd:NCName":http://www.schemacentral.com/sc/xsd/t-xsd_NCName.html
-* -_askia-theme_-*
-*%{background:#444;color:white;padding:0 10px;}DEPRECATED IN THIS VERSION%*
-*This feature has been dropped and no more allowed*
+-*_askia-theme_*-*%{background:#444;color:white;padding:0 10px;}DEPRECATED IN THIS VERSION%*
 *_askia-addDK_*
 *%{background:green;color:white;padding:0 10px;}ADC only%*
 Allows users to add an additional "Don't know" answer to enforce the respondent answer.
