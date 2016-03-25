@@ -93,7 +93,7 @@ The format of the color could be specify using the colorFormat attribute.
 Property as string.
 Indicate the name of a resource file already register in the survey.
 This file must be on the survey and accessible in the ../Resources/[Survey name]/ path.
-*_question_*
+*_question_* *%{background:green;color:white;padding:0 10px;}ADC only%*
 Property as question.
 Indicate other question that could be managed by the current ADC|Type of the property|
 |mode |false|Enumeration based on "xsd:NCName":http://www.schemacentral.com/sc/xsd/t-xsd_NCName.html
