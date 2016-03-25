@@ -407,4 +407,4 @@ QLoop2: 2 last iterations
 
 "↑ Top of page ↑":#generation-rules
 
-*"&lt;&lt; Theme":Theme* | *"Generate Askia HTML Inputs &gt;&gt;":Askia-HTML-Inputs*
+*"&lt;&lt; Master Page - Recommendations":Master-Page-Recommendations*| *"Generate Askia HTML Inputs &gt;&gt;":Askia-HTML-Inputs*

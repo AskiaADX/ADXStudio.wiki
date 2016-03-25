@@ -122,4 +122,4 @@ Good general support except for MS IE and Edge.
 The snippet above shows srcset in use. Again, we see what essentially amounts to media queries embedded in HTML. We’d also need to create different image sizes before runtime, which means either setting up a script or manually doing it, a tiresome job.
 
 
-*"&lt;&lt; Master Page":Master-Page* | *"Theme &gt;&gt;":Theme*
+*"&lt;&lt; Master Page":Master-Page* | *"Generation rules &gt;&gt;":Generation-Rules*

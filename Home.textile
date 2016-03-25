@@ -63,7 +63,6 @@ h2. Table of contents
 # "Config":Config
 # "Master Page":Master-Page
 # "Master Page - Recommendations":Master-Page-Recommendations
-# "Theme":Theme
 # "Generation Rules":Generation-Rules
 # "Generate Askia HTML Inputs":Askia-HTML-Inputss
 # "Unit tests":Unit-Tests
