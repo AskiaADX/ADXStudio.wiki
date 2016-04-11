@@ -4,9 +4,9 @@ ADX is provided with a unit-tests tool named ADXShell.
 This tool uses a native implementation of the Askia Rendering Engine (Design.exe's screen mode or AskiaExt.dll).
 
 The unit tests of the ADX are XML-based.
-The XML which defines a unit test should implements the "UnitTest.xsd":http://www.askia.com/Downloads/dev/schemas/adc2.0/UnitTests.xsd schema.
+The XML which defines a unit test should implements the "ADXUnitTest.xsd":https://github.com/AskiaADX/ADXSchema schema.
 
-All tests should be placed in the @/tests/@ folder of the ADC.
+All tests should be placed in the @/tests/@ folder of the ADX.
 
 It could also auto-generate unit tests in memory to test each output on each questions and validate that it doesn't generate an error and that the final output is not empty.
 
@@ -34,6 +34,7 @@ ADXShell is based on the "Test design pattern AAA (Arrange, Act, Assert)":http:/
 **** "&lt;case&gt;":#case
 # "Act execute an action with the specified context":#act-section
 ** "&lt;fake_output&gt;":#fake_output
+*** "&lt;page&gt;":#page-fake-output
 *** "&lt;head&gt;":#head-fake-output
 *** "&lt;placeholder&gt;":#placeholder-fake-output
 *** "&lt;foot&gt;":#foot-fake-output
@@ -43,7 +44,7 @@ ADXShell is based on the "Test design pattern AAA (Arrange, Act, Assert)":http:/
 *** "&lt;assert_not_empty&gt;":#assert_not_empty
 *** "&lt;assert_match&gt;":#assert_match
 *** "&lt;assert_not_match&gt;":#assert_not_match
-*** "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot
+*** "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot
 **** "&lt;assert_contains&gt;":#assert_contains
 **** "&lt;assert_not_contains&gt;":#assert_not_contains
 **** "&lt;assert_equals&gt;":#assert_equals
@@ -57,7 +58,8 @@ ADXShell is based on the "Test design pattern AAA (Arrange, Act, Assert)":http:/
 
 h1. Declaration
 
-All xml files under the @/tests/units/@ directory are considered as a set of tests cases. You can place several tests cases in a single file or split them into several files.
+All xml files under the @/tests/units/@ directory are considered as a set of tests cases.
+You can place several tests cases in a single file or split them into several files.
 
 "↑ Top of page ↑":#unit-tests
 
@@ -70,9 +72,9 @@ It's the root node of the test file.
 * Child nodes: "&lt;units&gt;":#units, "&lt;testCases&gt;":#testcases
 
 <pre><code class="xml"><?xml version="1.0" encoding="utf-8"?>
-<tests xmlns="http://www.askia.com/ADCUnitTestSchema"
+<tests xmlns="http://www.askia.com/2.1.0/ADXUnitTestSchema"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://www.askia.com/ADCUnitTestSchema http://www.askia.com/Downloads/dev/schemas/adc2.0/UnitTests.xsd">
+         xsi:schemaLocation="http://www.askia.com/2.1.0/ADXUnitTestSchema https://raw.githubusercontent.com/AskiaADX/ADXSchema/2.1.0/ADXUnitTests.xsd">
 
 <!-- ... rest of the document ... -->
 
@@ -97,9 +99,9 @@ h3. Attributes
 |fixture|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Name of the fixture file that will be use across all tests|
 
 <pre><code class="xml"><?xml version="1.0" encoding="utf-8"?>
-<tests xmlns="http://www.askia.com/ADCUnitTestSchema"
+<tests xmlns="http://www.askia.com/2.1.0/ADXUnitTestSchema"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://www.askia.com/ADCUnitTestSchema http://www.askia.com/Downloads/dev/schemas/adc2.0/UnitTests.xsd">
+         xsi:schemaLocation="http://www.askia.com/2.1.0/ADXUnitTestSchema https://raw.githubusercontent.com/AskiaADX/ADXSchema/2.1.0/ADXUnitTests.xsd">
 
   <units fixture="multiple.xml">
       <!-- All tests -->
@@ -125,7 +127,7 @@ h3. Attributes
 |id|true|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Identifier of the test case|
 |description|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Description of the test case|
 |fixture|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Name of the fixture file to use in the test case|
-|cases|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Ids of cases separate with coma delimites on which the test should loop through.
+|cases|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Ids of cases separate with coma delimiter on which the test should loop through.
 It will run the one test for each cases|
 
 <pre><code class="xml"><test id="not_empty" description="The placeholder section should not be empty">
@@ -142,18 +144,18 @@ It will run the one test for each cases|
 
 h1. Arrange Section
 
-The arrange section provides the context of the ADC execution:
+The arrange section provides the context of the ADX execution:
 
 * "&lt;Survey&gt;":#survey Fake the survey and the current question currently running (used the Askia Survey XML format)
-* "&lt;browser&gt;":#browser Fake the "AskiaScript Browser Object":https://dev.askia.com/projects/askiadesign/wiki/Askiadesign_askiascript_2_0_specifications_Predefined_objects#Browser-object
-* "&lt;output&gt;":#output Fake the selection of the ADC output to use during the test
-* "&lt;properties&gt;":#properties Fake the value of the ADC properties
+* "&lt;browser&gt;":#browser Fake the "AskiaScript Browser Object":http://designhelp.askia.com/askiascript2_browser_object
+* "&lt;output&gt;":#output Fake the selection of the ADX output to use during the test
+* "&lt;properties&gt;":#properties Fake the value of the ADX properties
 
 "↑ Top of page ↑":#unit-tests
 
 h2. &lt;arrange&gt;
 
-Fake the ADC context.
+Fake the ADX context.
 
 * Optional
 * [0..1]
@@ -189,7 +191,7 @@ h3. Attributes
 
 h2. &lt;browser&gt;
 
-Fake the "AskiaScript Browser Object":https://dev.askia.com/projects/askiadesign/wiki/Askiadesign_askiascript_2_0_specifications_Predefined_objects#Browser-object
+Fake the "AskiaScript Browser Object":http://designhelp.askia.com/askiascript2_browser_object
 
 * Optional
 * [0..1]
@@ -219,7 +221,7 @@ h3. Attributes
 
 h2. &lt;resolution&gt;
 
-Fake the resolution of "AskiaScript Browser Object":https://dev.askia.com/projects/askiadesign/wiki/Askiadesign_askiascript_2_0_specifications_Predefined_objects#Browser-object
+Fake the resolution of "AskiaScript Browser Object":http://designhelp.askia.com/askiascript2_browser_object
 
 * Optional
 * [0..1]
@@ -252,7 +254,7 @@ h3. Attributes
 
 h2. &lt;support&gt;
 
-Fake the return value of Browser.Support() method. See also "AskiaScript Browser Object":https://dev.askia.com/projects/askiadesign/wiki/Askiadesign_askiascript_2_0_specifications_Predefined_objects#Browser-object
+Fake the return value of Browser.Support() method. See also "AskiaScript Browser Object":http://designhelp.askia.com/askiascript2_browser_object
 
 * Optional
 * [0..n]
@@ -264,7 +266,7 @@ h3. Attributes
 
 {background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
 |name|true|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Name of the support feature.
-Also see: "Browser Feature keys":https://dev.askia.com/projects/askiadesign/wiki/Askiadesign_askiascript_2_0_specifications_Predefined_objects#Browser-Feature-keys|
+Also see: "Browser Feature keys":http://designhelp.askia.com/askiascript2_browser_object$Feature-keys|
 |value|true|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Fake value associated with that support feature|
 
 <pre><code class="xml"><test id="not_empty" description="The placeholder section should not be empty">
@@ -282,7 +284,7 @@ Also see: "Browser Feature keys":https://dev.askia.com/projects/askiadesign/wiki
 
 h2. &lt;pluginVersion&gt;
 
-Fake the return value of Browser.PluginVersion() method. See also "AskiaScript Browser Object":https://dev.askia.com/projects/askiadesign/wiki/Askiadesign_askiascript_2_0_specifications_Predefined_objects#Browser-object
+Fake the return value of Browser.PluginVersion() method. See also "AskiaScript Browser Object":http://designhelp.askia.com/askiascript2_browser_object
 
 * Optional
 * [0..n]
@@ -294,7 +296,7 @@ h3. Attributes
 
 {background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
 |name|true|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Name of the plugin.
-Also see: "Browser Plugin keys":https://dev.askia.com/projects/askiadesign/wiki/Askiadesign_askiascript_2_0_specifications_Predefined_objects#Browser-Plugin-keys|
+Also see: "Browser Plugin keys":http://designhelp.askia.com/askiascript2_browser_object$Plugin-keys-2|
 |value|true|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Fake version associated with that plugin|
 
 <pre><code class="xml"><test id="not_empty" description="The placeholder section should not be empty">
@@ -311,7 +313,7 @@ Also see: "Browser Plugin keys":https://dev.askia.com/projects/askiadesign/wiki/
 
 h2. &lt;Survey&gt;
 
-Emulate the survey structure. Create a survey in Design.exe and export it to "Askia XML" format then make sure to add all following required attributes.
+Emulate the survey structure. Create a survey in Askia Design.exe and export it to "Askia XML" format then make sure to add all following required attributes.
 
 * Optional
 * [0..1]
@@ -349,7 +351,7 @@ The one that will be associated with the ADC|
 
 h2. &lt;properties&gt;
 
-Fake the value set on the ADC properties.
+Fake the value set on the ADX properties.
 
 * Optional
 * [0..1]
@@ -360,7 +362,7 @@ Fake the value set on the ADC properties.
 
 h2. &lt;property&gt;
 
-Fake the value set on an ADC property
+Fake the value set on an ADX property
 
 * Require
 * [1..n]
@@ -389,7 +391,7 @@ h3. Attributes
 
 h2. &lt;value&gt;
 
-Value of the ADC Property to fake.
+Value of the ADX Property to fake.
 
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
 * Require
@@ -400,7 +402,9 @@ Value of the ADC Property to fake.
 
 h1. Fixtures Section
 
-Because sometimes tests use the same arrange, the fixture allow developers to partially arrange the test in a separate file and include that arrange in the unit test files. This type of shared context is call a fixture. The fixtures directory contains .xml files which implements the "UnitTests.xsd":http://www.askia.com/Downloads/dev/schemas/adc2.0/UnitTests.xsd in order to create a shared arrange across tests.
+Because sometimes tests use the same arrange, the fixture allow developers to partially arrange the test in a separate file and include that arrange in the unit test files.
+This type of shared context is call a fixture.
+The fixtures directory contains .xml files which implements the "ADXUnitTests.xsd":https://github.com/AskiaADX/ADXSchema in order to create a shared arrange across tests.
 
 For examples:
 
@@ -409,7 +413,7 @@ For examples:
 * Create a fixture file Firefox.xml which fake a Firefox browser
 * ...
 
-All fixtures should be placed in the @/tests/fixtures/@ folder of the ADC.
+All fixtures should be placed in the @/tests/fixtures/@ folder of the ADX.
 
 "↑ Top of page ↑":#unit-tests
 
@@ -422,9 +426,9 @@ Root node of the fixture file.
 * Child nodes: "&lt;arrange&gt;":#arrange
 
 <pre><code class="xml"><?xml version="1.0" encoding="utf-8"?>
-<fixture xmlns="http://www.askia.com/ADCUnitTestSchema"
+<fixture xmlns="http://www.askia.com/2.1.0/ADXUnitTestSchema"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://www.askia.com/ADCUnitTestSchema http://www.askia.com/Downloads/dev/schemas/adc2.0/UnitTests.xsd">
+         xsi:schemaLocation="http://www.askia.com/2.1.0/ADXUnitTestSchema https://raw.githubusercontent.com/AskiaADX/ADXSchema/2.1.0/ADXUnitTests.xsd">
   <arrange>
       <Survey Name="DateSurvey" CurrentQuestion="datetime" Version="1.0" Full="1" MaxQuestionID="1" MaxResponseID="2">
       <Languages>
@@ -447,14 +451,14 @@ h1. Cases Section
 Most of the time some tests are really equivalent, there are only few difference between them.
 Instead of copying tests over and over, which could be a pain to do and maintain, it is useful to loop through an enumeration of cases
 and apply the tests contained within the loop.
-The cases directory contains .xml files which implement the "UnitTests.xsd":http://www.askia.com/Downloads/dev/schemas/adc2.0/UnitTests.xsd in order to declare all enumerations that could be used to loop through.
+The `cases` directory contains .xml files which implement the "UnitTests.xsd":https://github.com/AskiaADX/ADXSchema  in order to declare all enumerations that could be used to loop through.
 
-For example, let's imagine an ADC with two outputs: `fallback` / `withJavascript` which could works with numeric and single closed questions, we can write all the following cases:
+For example, let's imagine an ADX with two outputs: `fallback` / `withJavascript` which could works with numeric and single closed questions, we can write all the following cases:
 
 * "fallback output with numeric question"
 * "fallback output with single question"
 * "standard output with numeric question"
-* "fallback output with single question"
+* "standard output with single question"
 * "fallback outputs with all questions"
 * "standard outputs with all questions"
 * "all outputs with single question"
@@ -473,9 +477,9 @@ Root node of the cases file.
 * Child nodes: "&lt;cases&gt;":#cases
 
 <pre><code class="xml"><?xml version="1.0" encoding="utf-8"?>
-<testCases xmlns="http://www.askia.com/ADCUnitTestSchema"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://www.askia.com/ADCUnitTestSchema http://www.askia.com/Downloads/dev/schemas/adc2.0/UnitTests.xsd">
+<testCases xmlns="http://www.askia.com/2.1.0/ADXUnitTestSchema"
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="http://www.askia.com/2.1.0/ADXUnitTestSchema https://raw.githubusercontent.com/AskiaADX/ADXSchema/2.1.0/ADXUnitTests.xsd">
 
   <cases id="fallback_numeroc">
       <case description="fallback with numeric question" fixture="numeric.xml">
@@ -562,12 +566,13 @@ h3. Attributes
 
 h1. Act Section
 
-The act is automatically done by the ADXShell, it will run the ADC using the fake context (Arrange section) and then will provide a set of data to test against:
+The act is automatically done by the ADXShell, it will run the ADX using the fake context (Arrange section) and then will provide a set of data to test against:
 
 * ID of the selected output
-* Content of  the `head` section generated
-* Content of the `placeholder` section generated
-* Content of the `foot` section generated
+* Content of the `page` generated (for ADP)
+* Content of  the `head` section generated (for ADC)
+* Content of the `placeholder` section generated (for ADC)
+* Content of the `foot` section generated (for ADC)
 * Error code
 
 "↑ Top of page ↑":#unit-tests
@@ -583,7 +588,7 @@ It could be useful to document your expectations or to validate the correctness 
 * Optional
 * [0..1]
 * Parent node: "&lt;test&gt;":#test
-* Child nodes: "&lt;head&gt;":#head-fake-output, "&lt;placeholder&gt;":#placeholder-fake-output, "&lt;foot&gt;":#foot-fake-output
+* Child nodes: "&lt;page&gt;":#page-fake-output, "&lt;head&gt;":#head-fake-output, "&lt;placeholder&gt;":#placeholder-fake-output, "&lt;foot&gt;":#foot-fake-output
 
 "↑ Top of page ↑":#unit-tests
 
@@ -643,35 +648,52 @@ Text content could not be static or share (code 12)|Simulate the error code retu
 
 "↑ Top of page ↑":#unit-tests
 
-h2. &lt;head&gt; (Fake output)
+h2. &lt;page&gt; (Fake output)
 
-Simulate the head section generated by the ADC engine.
+Simulate the page generated for an ADP.
 
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
-* Require
-* [1 ]
+* Optional
+* [0..1]
+* Parent node: "&lt;fake_output&gt;":#fake_output
+
+"↑ Top of page ↑":#unit-tests
+
+h2. &lt;head&gt; (Fake output)
+
+*For ADC only*
+
+Simulate the head section generated for an ADC.
+
+* "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
+* Optional
+* [0..1]
 * Parent node: "&lt;fake_output&gt;":#fake_output
 
 "↑ Top of page ↑":#unit-tests
 
 h2. &lt;placeholder&gt; (Fake output)
 
-Simulate the placeholder section generated by the ADC engine.
+*For ADC only*
+
+Simulate the placeholder section generated for an ADC.
 
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
-* Require
-* [1 ]
+* Optional
+* [0..1]
 * Parent node: "&lt;fake_output&gt;":#fake_output
 
 "↑ Top of page ↑":#unit-tests
 
 h2. &lt;foot&gt; (Fake output)
 
-Simulate the foot section generated by the ADC engine.
+*For ADC only*
+
+Simulate the foot section generated for an ADC.
 
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
-* Require
-* [1 ]
+* Optional
+* [0..1]
 * Parent node: "&lt;fake_output&gt;":#fake_output
 
 "↑ Top of page ↑":#unit-tests
@@ -682,7 +704,7 @@ The ADXShell provides a set of assertions to execute against the data resulting 
 
 h2. &lt;asserts&gt;
 
-Asserts against the result of the ADC Engine outputs.
+Asserts against the result of the ADX Engine outputs.
 
 * Require
 * [1 ]
@@ -691,7 +713,7 @@ Asserts against the result of the ADC Engine outputs.
 "&lt;assert_error&gt;":#assert_error, "&lt;assert_not_error&gt;":#assert_not_error,
 "&lt;assert_empty&gt;":#assert_empty, "&lt;assert_not_empty&gt;":#assert_not_empty,
 "&lt;assert_match&gt;":#assert_match, "&lt;assert_not_match&gt;":#assert_not_match,
-"&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot
+"&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot
 
 "↑ Top of page ↑":#unit-tests
 
@@ -865,7 +887,7 @@ Asserts that the specified output, the selected nodes or the current section is 
 
 * Optional
 * [0..1]
-* Parent node: "&lt;asserts&gt;":#asserts, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+* Parent node: "&lt;asserts&gt;":#asserts, "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 
 <pre><code class="xml">
@@ -900,7 +922,7 @@ Asserts that the specified output, the selected nodes or the current section is 
 
 * Optional
 * [0..1]
-* Parent node: "&lt;asserts&gt;":#asserts, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+* Parent node: "&lt;asserts&gt;":#asserts, "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 
 <pre><code class="xml">
@@ -936,7 +958,7 @@ Asserts that the specified output, the selected nodes or the current section mat
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
 * Optional
 * [0..1]
-* Parent node: "&lt;asserts&gt;":#asserts, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+* Parent node: "&lt;asserts&gt;":#asserts, "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 "↑ Top of page ↑":#unit-tests
 
@@ -973,10 +995,7 @@ Asserts that the specified output, the selected nodes or the current section doe
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
 * Optional
 * [0..1]
-* Parent node: "&lt;asserts&gt;":#asserts, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
-
-
-"↑ Top of page ↑":#unit-tests
+* Parent node: "&lt;asserts&gt;":#asserts, "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 <pre><code class="xml">
       <asserts>
@@ -1002,9 +1021,37 @@ Asserts that the specified output, the selected nodes or the current section doe
       </asserts>
 </code></pre>
 
+
+"↑ Top of page ↑":#unit-tests
+
+h2. &lt;page&gt;
+
+Container of the asserts to execute on the page (ADP).
+
+* Optional
+* [0..1]
+* Parent node: "&lt;asserts&gt;":#asserts
+* Child nodes: "&lt;assert_empty&gt;":#assert_empty, "&lt;assert_not_empty&gt;":#assert_not_empty,
+"&lt;assert_equals&gt;":#assert_equals, "&lt;assert_not_equals&gt;":#assert_not_equals,
+"&lt;assert_contains&gt;":#assert_contains, "&lt;assert_not_contains&gt;":#assert_not_contains,
+"&lt;assert_match&gt;":#assert_match, "&lt;assert_not_match&gt;":#assert_not_match,
+"&lt;select_nodes&gt;":#select_nodes
+
+<pre><code class="xml">
+      <asserts>
+        <page>
+            <assert_contains><![CDATA[default.js]]></assert_contains>
+        </page>
+      </asserts>
+</code></pre>
+
+
+"↑ Top of page ↑":#unit-tests
+
+
 h2. &lt;head&gt;
 
-Container of the asserts to execute on the head section.
+Container of the asserts to execute on the head section (ADC only).
 
 * Optional
 * [0..1]
@@ -1028,7 +1075,7 @@ Container of the asserts to execute on the head section.
 
 h2. &lt;placeholder&gt;
 
-Container of the asserts to execute on the placeholder section.
+Container of the asserts to execute on the placeholder section (ADC only).
 
 * Optional
 * [0..1]
@@ -1052,7 +1099,7 @@ Container of the asserts to execute on the placeholder section.
 
 h2. &lt;foot&gt;
 
-Container of the asserts to execute on the foot section.
+Container of the asserts to execute on the foot section (ADC only).
 
 * Optional
 * [0..1]
@@ -1080,7 +1127,7 @@ Asserts that the specified output, the selected nodes or the current section is 
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
 * Optional
 * [0..1]
-* Parent node: "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+* Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 <pre><code class="xml">
       <asserts>
@@ -1116,7 +1163,7 @@ Asserts that the specified output, the selected nodes or the current section is 
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
 * Optional
 * [0..1]
-* Parent node: "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+* Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 
 <pre><code class="xml">
@@ -1153,7 +1200,7 @@ Asserts that the specified output, the selected nodes or the current section con
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
 * Optional
 * [0..1]
-* Parent node: "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+* Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 <pre><code class="xml">
       <asserts>
@@ -1188,7 +1235,7 @@ Asserts that the specified output, the selected nodes or the current section doe
 * "xsd:string":http://www.schemacentral.com/sc/xsd/t-xsd_string.html
 * Optional
 * [0..1]
-* Parent node: "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+* Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
 <pre><code class="xml">
       <asserts>
@@ -1222,7 +1269,7 @@ Container of assert to execute on HTML nodes in the current section.
 
 * Optional
 * [0..n]
-* Parent node: "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot
+* Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot
 * Child nodes: "&lt;assert_count&gt;":#assert_count,
 "&lt;assert_empty&gt;":#assert_empty, "&lt;assert_not_empty&gt;":#assert_not_empty,
 "&lt;assert_exist&gt;":#assert_exist, "&lt;assert_not_exist&gt;":#assert_not_exist,
