@@ -962,7 +962,10 @@ Asserts that the specified output, the selected nodes or the current section mat
 * [0..1]
 * Parent node: "&lt;asserts&gt;":#asserts, "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
-"↑ Top of page ↑":#unit-tests
+h3. Attributes
+
+{background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
+|insensitive|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Do an insensitive case comparison|
 
 <pre><code class="xml">
       <asserts>
@@ -998,6 +1001,11 @@ Asserts that the specified output, the selected nodes or the current section doe
 * Optional
 * [0..1]
 * Parent node: "&lt;asserts&gt;":#asserts, "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+
+h3. Attributes
+
+{background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
+|insensitive|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Do an insensitive case comparison|
 
 <pre><code class="xml">
       <asserts>
@@ -1131,6 +1139,11 @@ Asserts that the specified output, the selected nodes or the current section is 
 * [0..1]
 * Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
+h3. Attributes
+
+{background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
+|insensitive|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Do an insensitive case comparison|
+
 <pre><code class="xml">
       <asserts>
         <assert_equals><![CDATA[<script type="text/javascript" src="../Resources/Survey/default.js"></script>]]></assert_equals>
@@ -1167,6 +1180,10 @@ Asserts that the specified output, the selected nodes or the current section is 
 * [0..1]
 * Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
+h3. Attributes
+
+{background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
+|insensitive|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Do an insensitive case comparison|
 
 <pre><code class="xml">
       <asserts>
@@ -1204,6 +1221,11 @@ Asserts that the specified output, the selected nodes or the current section con
 * [0..1]
 * Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
 
+h3. Attributes
+
+{background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
+|insensitive|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Do an insensitive case comparison|
+
 <pre><code class="xml">
       <asserts>
         <assert_contains><![CDATA[default.js]]></assert_contains>
@@ -1238,6 +1260,11 @@ Asserts that the specified output, the selected nodes or the current section doe
 * Optional
 * [0..1]
 * Parent node: "&lt;page&gt;":#page, "&lt;head&gt;":#head, "&lt;placeholder&gt;":#placeholder, "&lt;foot&gt;":#foot, "&lt;select_nodes&gt;":#select_nodes
+
+h3. Attributes
+
+{background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
+|insensitive|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Do an insensitive case comparison|
 
 <pre><code class="xml">
       <asserts>
