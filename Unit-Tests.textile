@@ -850,6 +850,12 @@ AskiaScript error (code -3)
 Missing property(code -4)
 *_missingContent_*
 Missing content (code -5)
+*_infiniteLoop_*
+Infinite loop (code -6)
+*_noPage_*
+No page (code -7)
+*_missingQuestion_*
+Missing question (code -8)
 *_invalidZip_*
 ADC zip file is not valid (code 1)
 *_invalidXmlFile_*
@@ -873,7 +879,15 @@ Binary file require the <yield> element (code 10)
 *_cannotCreateDirectory_*
 Cannot create the ADC directory (code 11)
 *_textNoStaticOrShare_*
-Text content could not be static or share (code 12)|Error code to test against|
+Text content could not be static or share (code 12)
+*_missingAskiaHeadTag_*
+Missing askia-head tag (code 13)
+*_missingAskiaFormTag_*
+Missing askia-form tag (code 14)
+*_missingAskiaQuestionsTag_*
+Missing askia-questions tag (code 15)
+*_missingAskiaFootTag_*
+Missing askia-foot tag (code 16)|Error code to test against|
 
 <pre><code class="xml">
       <asserts>
