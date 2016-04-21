@@ -97,6 +97,7 @@ h3. Attributes
 
 {background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
 |fixture|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Name of the fixture file that will be use across all tests|
+|ignore|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Ignore all tests while running unit test engine|
 
 <pre><code class="xml"><?xml version="1.0" encoding="utf-8"?>
 <tests xmlns="http://www.askia.com/2.1.0/ADXUnitTestSchema"
@@ -129,6 +130,7 @@ h3. Attributes
 |fixture|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Name of the fixture file to use in the test case|
 |cases|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Ids of cases separate with coma delimiter on which the test should loop through.
 It will run the one test for each cases|
+|ignore|false|"xsd:boolean":http://www.schemacentral.com/sc/xsd/t-xsd_boolean.html|Ignore the test while running unit test engine|
 
 <pre><code class="xml"><test id="not_empty" description="The placeholder section should not be empty">
   <arrange>
