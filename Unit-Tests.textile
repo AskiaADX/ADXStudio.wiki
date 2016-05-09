@@ -604,41 +604,51 @@ h3. Attributes
 |id|false|"xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html|Simulate the id of the selected output|
 |errorCode|false|Enumeration based on "xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html
 *_noError_*
-No error (code 0)
+No error
 *_noQuestionnaire_*
-No questionnaire defined (code -1)
+No questionnaire defined
 *_noControl_*
-No ADC control  (code -2)
+No ADC control
 *_scriptingError_*
-AskiaScript error (code -3)
+AskiaScript error
 *_missingProperty_*
-Missing property(code -4)
+Missing property
 *_missingContent_*
-Missing content (code -5)
+Missing content
 *_invalidZip_*
-ADC zip file is not valid (code 1)
+ADX zip file is not valid
 *_invalidXmlFile_*
-Invalid config.xml file (code 2)
+Invalid config.xml file
 *_invalidSWFFile_*
-Invalid SWF file (code 3)
+Invalid SWF file
 *_missingFile_*
-Missing file (code 4)
+Missing file
 *_invalidXml_*
-Invalid xml string(code 5)
+Invalid xml string
 *_missingCachedFile_*
-Missing cached file (code 6)
+Missing cached file
 *_noOutput_*
-No output (code 7)
+No output
 *_outputConditionError_*
-Output condition error (code 8)
+Output condition error
 *_binaryNoDynamic_*
-Binary file could not be dynamic (code 9)
+Binary file could not be dynamic
 *_binaryNeedsYield_*
-Binary file require the <yield> element (code 10)
+Binary file require the <yield> element
 *_cannotCreateDirectory_*
-Cannot create the ADC directory (code 11)
+Cannot create the ADX directory
 *_textNoStaticOrShare_*
-Text content could not be static or share (code 12)|Simulate the error code return by the ADC engine|
+Text content could not be static or share
+*_missingAskiaHeadTag_*
+ Missing askia-head tag
+*_missingAskiaFormTag_*
+Missing askia-form tag
+*_missingAskiaFormCloseTag_*
+Missing askia-form close tag
+*_missingAskiaQuestionsTag_*
+Missing askia-questions tag
+*_missingAskiaFootTag_*
+Missing askia-foot tag | Simulate the error code return by the ADC engine|
 
 <pre><code class="xml"><fake_output id="html5Video" errorCode="noError">
   <head>
@@ -784,55 +794,51 @@ h3. Attributes
 {background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
 |code|false|Enumeration based on "xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html
 *_noError_*
-No error (code 0)
+No error
 *_noQuestionnaire_*
-No questionnaire defined (code -1)
+No questionnaire defined
 *_noControl_*
-No ADC control  (code -2)
+No ADC control
 *_scriptingError_*
-AskiaScript error (code -3)
+AskiaScript error
 *_missingProperty_*
-Missing property(code -4)
+Missing property
 *_missingContent_*
-Missing content (code -5)
-*_infiniteLoop_*
-Infinite loop (code -6)
-*_noPage_*
-No page (code -7)
-*_missingQuestion_*
-Missing question (code -8)
+Missing content
 *_invalidZip_*
-ADC zip file is not valid (code 1)
+ADX zip file is not valid
 *_invalidXmlFile_*
-Invalid config.xml file (code 2)
+Invalid config.xml file
 *_invalidSWFFile_*
-Invalid SWF file (code 3)
+Invalid SWF file
 *_missingFile_*
-Missing file (code 4)
+Missing file
 *_invalidXml_*
-Invalid xml string(code 5)
+Invalid xml string
 *_missingCachedFile_*
-Missing cached file (code 6)
+Missing cached file
 *_noOutput_*
-No output (code 7)
+No output
 *_outputConditionError_*
-Output condition error (code 8)
+Output condition error
 *_binaryNoDynamic_*
-Binary file could not be dynamic (code 9)
+Binary file could not be dynamic
 *_binaryNeedsYield_*
-Binary file require the <yield> element (code 10)
+Binary file require the <yield> element
 *_cannotCreateDirectory_*
-Cannot create the ADC directory (code 11)
+Cannot create the ADX directory
 *_textNoStaticOrShare_*
-Text content could not be static or share (code 12)
+Text content could not be static or share
 *_missingAskiaHeadTag_*
-Missing askia-head tag (code 13)
+ Missing askia-head tag
 *_missingAskiaFormTag_*
-Missing askia-form tag (code 14)
+Missing askia-form tag
+*_missingAskiaFormCloseTag_*
+Missing askia-form close tag
 *_missingAskiaQuestionsTag_*
-Missing askia-questions tag (code 15)
+Missing askia-questions tag
 *_missingAskiaFootTag_*
-Missing askia-foot tag (code 16)|Error code to test against|
+Missing askia-foot tag |Error code to test against|
 
 <pre><code class="xml">
       <asserts>
@@ -857,55 +863,51 @@ h3. Attributes
 {background:#007dc5; color:white}. |_. Attribute name|_. Require|_. Type|_. Description|
 |code|false|Enumeration based on "xsd:normalizedString":http://www.schemacentral.com/sc/xsd/t-xsd_normalizedString.html
 *_noError_*
-No error (code 0)
+No error
 *_noQuestionnaire_*
-No questionnaire defined (code -1)
+No questionnaire defined
 *_noControl_*
-No ADC control  (code -2)
+No ADC control
 *_scriptingError_*
-AskiaScript error (code -3)
+AskiaScript error
 *_missingProperty_*
-Missing property(code -4)
+Missing property
 *_missingContent_*
-Missing content (code -5)
-*_infiniteLoop_*
-Infinite loop (code -6)
-*_noPage_*
-No page (code -7)
-*_missingQuestion_*
-Missing question (code -8)
+Missing content
 *_invalidZip_*
-ADC zip file is not valid (code 1)
+ADX zip file is not valid
 *_invalidXmlFile_*
-Invalid config.xml file (code 2)
+Invalid config.xml file
 *_invalidSWFFile_*
-Invalid SWF file (code 3)
+Invalid SWF file
 *_missingFile_*
-Missing file (code 4)
+Missing file
 *_invalidXml_*
-Invalid xml string(code 5)
+Invalid xml string
 *_missingCachedFile_*
-Missing cached file (code 6)
+Missing cached file
 *_noOutput_*
-No output (code 7)
+No output
 *_outputConditionError_*
-Output condition error (code 8)
+Output condition error
 *_binaryNoDynamic_*
-Binary file could not be dynamic (code 9)
+Binary file could not be dynamic
 *_binaryNeedsYield_*
-Binary file require the <yield> element (code 10)
+Binary file require the <yield> element
 *_cannotCreateDirectory_*
-Cannot create the ADC directory (code 11)
+Cannot create the ADX directory
 *_textNoStaticOrShare_*
-Text content could not be static or share (code 12)
+Text content could not be static or share
 *_missingAskiaHeadTag_*
-Missing askia-head tag (code 13)
+ Missing askia-head tag
 *_missingAskiaFormTag_*
-Missing askia-form tag (code 14)
+Missing askia-form tag
+*_missingAskiaFormCloseTag_*
+Missing askia-form close tag
 *_missingAskiaQuestionsTag_*
-Missing askia-questions tag (code 15)
+Missing askia-questions tag
 *_missingAskiaFootTag_*
-Missing askia-foot tag (code 16)|Error code to test against|
+Missing askia-foot tag | Error code to test against|
 
 <pre><code class="xml">
       <asserts>
