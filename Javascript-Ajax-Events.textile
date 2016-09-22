@@ -3,34 +3,58 @@ h1. Javascript - AJAX - Events
 *DRAFT*
 
 The Askia Rendering Engine (Design.exe's screen mode or AskiaExt.dll) is able to answer on certain AJAX requests.
+
 It's useful for live routing or to navigate in the interview without to refresh the entire page.
 
 But the Askia Rendering Engine is not responsible about how the client browser will interpret the response of the AJAX requests.
+
 In order to standardize the client side behaviour across ADX components, the following conventions are provided.
 
 # "AJAX":#ajax
 ** "Description":#description
 ** "JsonFormat=bySection":#jsonformat=bysection
-** "Action=DoLiveRoutings":#action=doliveroutings
+** "Action=DoLiveRouting":#action=doliverouting
 # "Events":#events
 
-"↑ Top of page ↑":#javascript-ajax-Events
+"↑ Top of page ↑":#javascript--ajax--events
 
 h1. AJAX
 
 h2. Description
 
-TODO::Complete here
+Most the AJAX requests in the Askia Rendering Engine usually post the current form in order to have the last user inputs.
+
+Use the Askia form input `name="Action"` to indicates the action to execute in the server-side.
+
+Below the list of possible actions:
+
+{background:#007dc5; color:white}. |_. Action|_. Description|
+| *StartSurvey* | This is the first request action that will create an new interview.
+Please *avoid* it's usage in the request you create yourself. |
+| *SetIdentity* | This is the second request action that is automatically done to indicates the browser identity/context.
+This action should be used in conjunction with the `askiaidentity`, `askiaresolution`, `askiacapabilities`, `askiatime` parameters
+Please *avoid* it's usage in the request you create yourself. |
+| *DoInterview* | This action is done to go back to an interview after disconnection or to get the last visited page. |
+| *NextPage* | Regular action to navigate between the next and the previous page.
+Use it in conjunction with parameters such as: `Next`, `Previous`, `Pause` or -`askiaStay`- |
+| *GoTo* | Action to go to a specified questionnaire section, this action should be used with the `shortcut` parameter. |
+| -*getChapters*- | *Legacy* action to get the list of chapters. (*using the legacy webprod scripts*)
+Please *avoid* it's usage if the legacy webprod script is not loaded. |
+| +*EvaluateRouting*- | *Legacy* action to evaluate routing (*using the legacy webprod scripts*)
+Please *avoid* it's usage if the legacy webprod script is not loaded. |
+
 
 h2. JsonFormat=bySection
 
 It's possible to execute a regular POST request TODO::Complete here
 
 
-"↑ Top of page ↑":#javascript-ajax-Events
+"↑ Top of page ↑":#javascript--ajax--events
 
-h2. Action=DoLiveRoutings
+h2. Action=DoLiveRouting
 
 TODO::Complete here
+
+"↑ Top of page ↑":#javascript--ajax--events
 
 *"&lt;&lt; Unit tests":Unit-Tests*
