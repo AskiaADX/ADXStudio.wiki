@@ -24,7 +24,7 @@ h2. Description
 
 Most the AJAX requests in the Askia Rendering Engine usually post the current form in order to have the last user inputs.
 
-Use the Askia form input `name="Action"` to indicates the action to execute in the server-side.
+Use the Askia form input @name="Action"@ to indicates the action to execute in the server-side.
 
 Below the list of possible actions:
 
@@ -32,28 +32,263 @@ Below the list of possible actions:
 | *StartSurvey* | This is the first request action that will create an new interview.
 Please *avoid* it's usage in the request you create yourself. |
 | *SetIdentity* | This is the second request action that is automatically done to indicates the browser identity/context.
-This action should be used in conjunction with the `askiaidentity`, `askiaresolution`, `askiacapabilities`, `askiatime` parameters
+This action should be used in conjunction with the @askiaidentity@, @askiaresolution@, @askiacapabilities@, @askiatime@ parameters
 Please *avoid* it's usage in the request you create yourself. |
 | *DoInterview* | This action is done to go back to an interview after disconnection or to get the last visited page. |
 | *NextPage* | Regular action to navigate between the next and the previous page.
-Use it in conjunction with parameters such as: `Next`, `Previous`, @Pause@ or -`askiaStay`- |
-| *GoTo* | Action to go to a specified questionnaire section, this action should be used with the `shortcut` parameter. |
-| -*getChapters*- | *Legacy* action to get the list of chapters. (*using the legacy webprod scripts*)
+Use it in conjunction with parameters such as: @Next@, @Previous@, @Pause@ or -@askiaStay@- |
+| *DoLiveRouting* | Action to execute all live routing (During) and return the list of actions to execute in the client browser. |
+| *GoTo* | Action to go to a specified questionnaire section, this action should be used with the @shortcut@ parameter. |
+| -*getChapters*- | Legacy action to get the list of chapters. (*using the legacy webprod scripts*)
 Please *avoid* it's usage, the response will be a webprod script call. |
-| -*EvaluateRouting*- | *Legacy* action to evaluate routing (*using the legacy webprod scripts*)
+| -*EvaluateRouting*- | Legacy action to evaluate routing (*using the legacy webprod scripts*)
 Please *avoid* it's usage, the response will be a webprod script call. |
-
 
 h2. JsonFormat=bySection
 
-It's possible to execute a regular POST request TODO::Complete here
+For the actions such as @DoInterview@, @NextPage@ and @GoTo@, the parameter @JsonFormat@ with the @bySection@ value
+will produce the HTTP response with the content type @application/json@ and the following format:
 
+<pre><code class="javascript">
+{
+    "success" : bool,
+    "data"	: {
+        "head" : string,
+        "form" : string,
+        "foot" : string
+    }
+}
+</code></pre>
+
+The @success@ is a boolean value that indicates if the request was successfully executed or produce an error.
+
+The @data@ is an object that contains the HTML string for each ADP sections:
+ - @head@: Represent the HTML string that should replace the &lt;askia-head /&gt; tag
+ - @form@: Represent the HTML string that should replace the &lt;askia-form&gt;...&lt;/askia-form&gt; tags
+ - @foot@: Represent the HTML string that should replace the &lt;askia-foot /&gt; tag
+
+This method is useful to navigate in the interview using AJAX requests.
 
 "↑ Top of page ↑":#javascript--ajax--events
 
 h2. Action=DoLiveRouting
 
-TODO::Complete here
+This action require to post the entire form (excepted binary data) to the server side.
+This action will produce an HTTP response with the content type @application/json@ and the following format:
+
+<pre><code class="javascript">
+{
+    "success" : bool,
+    "actions" : [
+        // list of actions (see below)...
+    ]
+}
+</code></pre>
+
+The @success@ is a boolean value that indicates if the request was successfully executed or produce an error.
+
+The @actions@ is an array of action that require to be execute in the client side.
+
+Below the list of possible action format:
+
+h3. Show / Hide
+
+The show/hide actions are produced by the following routing actions:
+
+@Do not ask@, @Only ask if@,
+@Go to@, @Go back to@, @Go without saving@, @Go to and mark as incomplete@,
+@Set value and hide@,
+@Ignore responses@, @Make question invisible@
+
+*Show / hide a question*
+
+<pre><code class="javascript">
+{
+    "action"   : "showQuestion", // or "hideQuestion"
+    "question" : {
+        "id"        : number,
+        "inputCode" : number,
+        "shortcut"  : string
+    }
+}
+</code></pre>
+
+*Show / hide responses*
+
+<pre><code class="javascript">
+{
+    "action"   : "showResponses", // or "hideResponses"
+    "question" : {
+        "id"        : number,
+        "inputCode" : number,
+        "shortcut"  : string
+    },
+    "responses" : [
+        {
+            "id"         : number,
+            "inputCode"  : number,
+            "entryCode"  : string
+        }
+    ]
+}
+</code></pre>
+
+*Remarks:*
+
+- The @inputCode@ of question is the code that suffix the input name (eg. 0 in the U0 or M0, L0...)
+- The @inputCode@ of responses is the value or the suffix that identify a question (eg. 1 in value="1", M0_1, R0_1 ...)
+
+h3. Post
+
+Request the current page to be reloaded or redirected.
+The post action is produced by the following routing actions:
+
+@Go to@, @Go back to@, @Go without saving@, @Go to and mark as incomplete@,
+@Set language@, @Set charset@, @Set current version@, @Evaluate screen groups@, @Select next conjoint card@
+
+<pre><code class="javascript">
+{
+    "action" : "post"
+}
+</code></pre>
+
+h3. Set value
+
+The set value will strictly list the entire list of responses that should be set, all other responses should be unset.
+The @set value@ action is produced by the following routing actions:
+
+@Set value@, @Set value and hide@
+
+*For closed questions*
+
+<pre><code class="javascript">
+{
+    "action" : "setValue",
+    "question" : {
+        "id"        : number,
+        "inputCode" : number,
+        "shortcut"  : string
+    },
+    value : [
+        {
+            "id"         : number,
+            "inputCode"  : number,
+            "entryCode"  : string,
+            "value"      : number // Optional: Mostly used for ranking
+        }
+    ]
+}
+</code></pre>
+
+
+*For date/time questions*
+
+<pre><code class="javascript">
+{
+    "action" : "setValue",
+    "question" : {
+        "id"        : number,
+        "inputCode" : number,
+        "shortcut"  : string
+    },
+    value : {
+        "dateValue" : string, // Optional
+        "timeValue" : string  // Optional
+    }
+}
+</code></pre>
+
+*For numeric questions*
+
+<pre><code class="javascript">
+{
+    "action" : "setValue",
+    "question" : {
+        "id"        : number,
+        "inputCode" : number,
+        "shortcut"  : string
+    },
+    value : number
+}
+</code></pre>
+
+*For open-ended questions*
+
+<pre><code class="javascript">
+{
+    "action" : "setValue",
+    "question" : {
+        "id"        : number,
+        "inputCode" : number,
+        "shortcut"  : string
+    },
+    value : string
+}
+</code></pre>
+
+*Remark:*
+
+- The @value@ is a polymorphic key it could be a string, a number, an object or an array of responses
+- The @Set value and hide@ produce 2 actions: @setValue@ and @hideQuestion@
+- The @inputCode@ of question is the code that suffix the input name (eg. 0 in the U0 or M0, L0...)
+- The @inputCode@ of responses is the value or the suffix that identify a question (eg. 1 in value="1", M0_1, R0_1 ...)
+
+
+
+// TODO::Continue here
+
+
+
+
+SHOW MESSAGE
+Show message
+
+{ action : 'showMessage', message : '', type : 'alert/confirm' }
+
+
+CHANGE ELEMENTS ORDER
+Change the response order, Change order
+
+{ action : 'changeQuestionOrder', order : [{}, {}] }
+{ action : 'changeResponseOrder', order : [{}, {}] }
+
+
+NO CLIENT SIDE ACTION
+Send e-mail, Start SQL Query, Start program, Start predictive dialing trigger,
+Start recording, Interrupt recording
+
+
+
+
+
+
+-------------
+Do not ask
+Only ask if
+Go to
+Go back to
+Go without saving
+Go to and mark as incomplete
+Set value
+Set value and hide
+Show message
+Change the response order
+Ignore responses
+Change order
+Make question invisible
+Set language
+Set charset
+Set current version
+Evaluate screen groups
+Send e-mail
+Start SQL Query
+Start program
+Start predictive dialing trigger
+Start recording
+Interrupt recording
+Select next conjoint card
+
+
 
 "↑ Top of page ↑":#javascript--ajax--events
 
