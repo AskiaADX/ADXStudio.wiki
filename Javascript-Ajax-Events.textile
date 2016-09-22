@@ -12,8 +12,8 @@ In order to standardize the client side behaviour across ADX components, the fol
 
 # "AJAX":#ajax
 ** "Description":#description
-** "JsonFormat=bySection":#jsonformat=bysection
-** "Action=DoLiveRouting":#action=doliverouting
+** "JsonFormat=bySection":#jsonformatbysection
+** "Action=DoLiveRouting":#actiondoliverouting
 # "Events":#events
 
 "↑ Top of page ↑":#javascript--ajax--events
@@ -91,6 +91,8 @@ The @actions@ is an array of action that require to be execute in the client sid
 
 Below the list of possible action format:
 
+"↑ Top of page ↑":#javascript--ajax--events
+
 h3. Show / Hide
 
 The show/hide actions are produced by the following routing actions:
@@ -138,6 +140,8 @@ The show/hide actions are produced by the following routing actions:
 - The @inputCode@ of question is the code that suffix the input name (eg. 0 in the U0 or M0, L0...)
 - The @inputCode@ of responses is the value or the suffix that identify a question (eg. 1 in value="1", M0_1, R0_1 ...)
 
+"↑ Top of page ↑":#javascript--ajax--events
+
 h3. Post
 
 Request the current page to be reloaded or redirected.
@@ -151,6 +155,8 @@ The post action is produced by the following routing actions:
     "action" : "post"
 }
 </code></pre>
+
+"↑ Top of page ↑":#javascript--ajax--events
 
 h3. Set value
 
@@ -179,7 +185,6 @@ The @set value@ action is produced by the following routing actions:
     ]
 }
 </code></pre>
-
 
 *For date/time questions*
 
@@ -233,7 +238,7 @@ The @set value@ action is produced by the following routing actions:
 - The @inputCode@ of question is the code that suffix the input name (eg. 0 in the U0 or M0, L0...)
 - The @inputCode@ of responses is the value or the suffix that identify a question (eg. 1 in value="1", M0_1, R0_1 ...)
 
-
+"↑ Top of page ↑":#javascript--ajax--events
 
 // TODO::Continue here
 
