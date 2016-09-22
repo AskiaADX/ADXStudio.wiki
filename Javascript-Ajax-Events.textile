@@ -36,12 +36,12 @@ This action should be used in conjunction with the `askiaidentity`, `askiaresolu
 Please *avoid* it's usage in the request you create yourself. |
 | *DoInterview* | This action is done to go back to an interview after disconnection or to get the last visited page. |
 | *NextPage* | Regular action to navigate between the next and the previous page.
-Use it in conjunction with parameters such as: `Next`, `Previous`, `Pause` or -`askiaStay`- |
+Use it in conjunction with parameters such as: `Next`, `Previous`, @Pause@ or -`askiaStay`- |
 | *GoTo* | Action to go to a specified questionnaire section, this action should be used with the `shortcut` parameter. |
 | -*getChapters*- | *Legacy* action to get the list of chapters. (*using the legacy webprod scripts*)
-Please *avoid* it's usage if the legacy webprod script is not loaded. |
-| +*EvaluateRouting*- | *Legacy* action to evaluate routing (*using the legacy webprod scripts*)
-Please *avoid* it's usage if the legacy webprod script is not loaded. |
+Please *avoid* it's usage, the response will be a webprod script call. |
+| -*EvaluateRouting*- | *Legacy* action to evaluate routing (*using the legacy webprod scripts*)
+Please *avoid* it's usage, the response will be a webprod script call. |
 
 
 h2. JsonFormat=bySection
