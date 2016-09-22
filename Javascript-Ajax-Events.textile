@@ -1,0 +1,36 @@
+h1. Javascript - AJAX - Events
+
+*DRAFT*
+
+The Askia Rendering Engine (Design.exe's screen mode or AskiaExt.dll) is able to answer on certain AJAX requests.
+It's useful for live routing or to navigate in the interview without to refresh the entire page.
+
+But the Askia Rendering Engine is not responsible about how the client browser will interpret the response of the AJAX requests.
+In order to standardize the client side behaviour across ADX components, the following conventions are provided.
+
+# "AJAX":#ajax
+** "Description":#description
+** "JsonFormat=bySection":#jsonformat=bysection
+** "Action=DoLiveRoutings":#action=doliveroutings
+# "Events":#events
+
+"↑ Top of page ↑":#javascript-ajax-Events
+
+h1. AJAX
+
+h2. Description
+
+TODO::Complete here
+
+h2. JsonFormat=bySection
+
+It's possible to execute a regular POST request TODO::Complete here
+
+
+"↑ Top of page ↑":#javascript-ajax-Events
+
+h2. Action=DoLiveRoutings
+
+TODO::Complete here
+
+*"&lt;&lt; Unit tests":Unit-Tests*

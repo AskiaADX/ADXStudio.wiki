@@ -12,3 +12,4 @@
 # "Generation Rules":Generation-Rules
 # "Generate Askia HTML Inputs":Askia-HTML-Inputs
 # "Unit tests":Unit-Tests
+# "Javascript - AJAX - Events":Javascript-Ajax-Events

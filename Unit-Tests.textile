@@ -1502,4 +1502,4 @@ h3. Attributes
       </asserts>
 </code></pre>
 
-*"&lt;&lt; Generate Askia HTML Inputs":Askia-HTML-Inputs*
+*"&lt;&lt; Generate Askia HTML Inputs":Askia-HTML-Inputs* | *"Javascript - AJAX - Events s&gt;&gt;":Javascript-Ajax-Events*
