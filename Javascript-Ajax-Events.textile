@@ -384,7 +384,7 @@ h2. askiaAnswer
 
 * *When:* A respondent is answering a question.
 * *Trigger by:* ADC component each time an input change.
-* *Listen by:* ADP component
+* *Listen by:* ADP component.
 * *Default action:* The ADP should send an AJAX query @Action=DoLiveRouting@ if required.
 
 "↑ Top of page ↑":#javascript--ajax--events
@@ -394,12 +394,34 @@ h2. askiaShowQuestion
 * *When:* A question should be shown by live routing.
 * *Trigger by:* ADP component for each @showQuestion@ action of the live routing response.
 * *Listen by:* Doesn't necessary listen.
-* *Default action:* The ADP should set the style @display=none@ on all elements with the class name @askia-question-XXX@ (where _XXX_ is the @inputCode@)
+* *Default action:* The ADP should reset the style @display=""@ on all elements with the class name @askia-question-XXX@ (where _XXX_ is the question @inputCode@)
 
 "↑ Top of page ↑":#javascript--ajax--events
 
 h2. askiaHideQuestion
 
+* *When:* A question should be hidden by live routing.
+* *Trigger by:* ADP component for each @hideQuestion@ action of the live routing response.
+* *Listen by:* Doesn't necessary listen.
+* *Default action:* The ADP should set the style @display="none"@ on all elements with the class name @askia-question-XXX@ (where _XXX_ is the question @inputCode@)
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. askiaShowResponses
+
+* *When:* Responses of a question should be shown by live routing.
+* *Trigger by:* ADP component for each @showResponses@ action of the live routing response.
+* *Listen by:* ADC component.
+* *Default action:* None. Each ADC components should manage this event accordingly
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. askiaHideResponses
+
+* *When:* Responses of a question should be hidden by live routing.
+* *Trigger by:* ADP component for each @hideResponses@ action of the live routing response.
+* *Listen by:* ADC component.
+* *Default action:* None. Each ADC components should manage this event accordingly
 
 "↑ Top of page ↑":#javascript--ajax--events
 
