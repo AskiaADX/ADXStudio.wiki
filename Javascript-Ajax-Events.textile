@@ -34,7 +34,7 @@ In order to standardize the client side behaviour across ADX components, the fol
 ** "askiaChangeQuestionsOrder":#askiachangequestionsorder
 ** "askiaChangeResponsesOrder":#askiachangeresponsesorder
 ** "askiaInfo":#askiainfo
-# "Code snippets":#codesnippets
+# "Code snippets":#code-snippets
 
 "↑ Top of page ↑":#javascript--ajax--events
 
