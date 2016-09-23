@@ -279,11 +279,11 @@ The change elements order actions are produced by the following routing actions:
 
 @Change the response order@, #Change order@
 
-*Change the question order*
+*Change the questions order*
 
 <pre><code class="javascript">
 {
-    "action" : "changeQuestionOrder",
+    "action" : "changeQuestionsOrder",
     "order"  : [
         {
             "id"        : number,
@@ -294,11 +294,11 @@ The change elements order actions are produced by the following routing actions:
 }
 </code></pre>
 
-*Change the response order*
+*Change the responses order*
 
 <pre><code class="javascript">
 {
-    "action"   : "changeResponseOrder",
+    "action"   : "changeResponsesOrder",
     "question" : {
         "id"        : number,
         "inputCode" : number,
@@ -382,6 +382,28 @@ h2. Conventions
 
 To avoid a clash with a possible future standard events or library events, all the recommended event name are prefix by @askia@.
 
+*Event details*
+
+For live routing the @event.details@ is the action object that has triggered the event
+
+Example:
+
+<pre><code class="javascript">
+// Example of function that could manage the response of the live routing AJAX query
+function manageLiveRouting(jsonResponse) {
+    var actions = jsonResponses.actions || [];
+    for (var i = 0, l = actions.length; i < l; i += 1) {
+        var item = actions[i];
+        if (item.action === 'showQuestion') {
+            var showQuestionEvent = new CustomEvent("askiaShowQuestion", {
+                details : item
+            });
+            document.dispatchEvent(showQuestionEvent);
+        }
+    }
+}
+</code></pre>
+
 *DOMElement behind events*
 
 All events are available on the @document@ element itself.
@@ -453,6 +475,51 @@ h2. askiaHideResponses
 * *Trigger by:* ADP component for each @hideResponses@ action of the live routing response.
 * *Listen by:* ADC component.
 * *Default action:* None. Each ADC components should manage this event accordingly
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. askiaPost
+
+* *When:* Post action is require by live routing.
+* *Trigger by:* ADP component for each @post@ action of the live routing response.
+* *Listen by:* Doesn't necessary listen.
+* *Default action:* The ADP should submit the current form.
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. askiaSetValue
+
+* *When:* Value(s) of a question should be set by live routing.
+* *Trigger by:* ADP component for each @setValue@ action of the live routing response.
+* *Listen by:* ADC component.
+* *Default action:* None. Each ADC components should manage this event accordingly
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. askiaShowMessage
+
+* *When:* A message should be shown by live routing.
+* *Trigger by:* ADP component for each @showMessage@ action of the live routing response.
+* *Listen by:* ADP component.
+* *Default action:* None. The ADP component should manage this event accordingly
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. askiaChangeQuestionsOrder
+
+* *When:* The order of questions should be changed by live routing.
+* *Trigger by:* ADP component for each @changeQuestionsOrder@ action of the live routing response.
+* *Listen by:* ADP component.
+* *Default action:* None. The ADP component should manage this event accordingly
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. askiaChangeResponsesOrder
+
+* *When:* The order of responses should be changed by live routing.
+* *Trigger by:* ADP component for each @changeResponsesOrder@ action of the live routing response.
+* *Listen by:* ADC component.
+* *Default action:* None. The ADC component should manage this event accordingly
 
 "↑ Top of page ↑":#javascript--ajax--events
 
