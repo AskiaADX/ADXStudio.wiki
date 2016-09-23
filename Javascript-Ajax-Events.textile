@@ -14,6 +14,7 @@ In order to standardize the client side behaviour across ADX components, the fol
 ** "Description":#description
 ** "JsonFormat=bySection":#jsonformatbysection
 ** "Action=DoLiveRouting":#actiondoliverouting
+** "Action=Validate (DRAFT)":#actionvalidate
 # "Events":#events
 
 "↑ Top of page ↑":#javascript--ajax--events
@@ -38,6 +39,7 @@ Please *avoid* it's usage in the request you create yourself. |
 | *NextPage* | Regular action to navigate between the next and the previous page.
 Use it in conjunction with parameters such as: @Next@, @Previous@, @Pause@ or -@askiaStay@- |
 | *DoLiveRouting* | Action to execute all live routing (During) and return the list of actions to execute in the client browser. |
+| *Validate* (*DRAFT*) | Action to validate the current page and return the list of possible input errors |
 | *GoTo* | Action to go to a specified questionnaire section, this action should be used with the @shortcut@ parameter. |
 | -*getChapters*- | Legacy action to get the list of chapters. (*using the legacy webprod scripts*)
 Please *avoid* it's usage, the response will be a webprod script call. |
@@ -87,7 +89,7 @@ This action will produce an HTTP response with the content type @application/jso
 
 The @success@ is a boolean value that indicates if the request was successfully executed or produce an error.
 
-The @actions@ is an array of action that require to be execute in the client side.
+The @actions@ is an array of actions that require a client side management.
 
 Below the list of possible action format:
 
@@ -144,7 +146,7 @@ The show/hide actions are produced by the following routing actions:
 
 h3. Post
 
-Request the current page to be reloaded or redirected.
+The current page should be reloaded or redirected.
 The post action is produced by the following routing actions:
 
 @Go to@, @Go back to@, @Go without saving@, @Go to and mark as incomplete@,
@@ -155,6 +157,10 @@ The post action is produced by the following routing actions:
     "action" : "post"
 }
 </code></pre>
+
+*Remarks:*
+
+- If a @Go to@ like routing redirect to a question within the current page, the action could be @hideQuestion@
 
 "↑ Top of page ↑":#javascript--ajax--events
 
@@ -240,61 +246,123 @@ The @set value@ action is produced by the following routing actions:
 
 "↑ Top of page ↑":#javascript--ajax--events
 
-// TODO::Continue here
+h3. Show message
 
+The show message action are produced by the following routing actions:
 
+@Show message@
 
+*Show message*
 
-SHOW MESSAGE
-Show message
+<pre><code class="javascript">
+{
+    "action"   : "showMessage",
+    "message"  : string
+}
+</code></pre>
 
-{ action : 'showMessage', message : '', type : 'alert/confirm' }
+*Remarks:*
 
+- There is no difference between a blocking or a not blocking message.
 
-CHANGE ELEMENTS ORDER
-Change the response order, Change order
+"↑ Top of page ↑":#javascript--ajax--events
 
-{ action : 'changeQuestionOrder', order : [{}, {}] }
-{ action : 'changeResponseOrder', order : [{}, {}] }
+h3. Change elements order
 
+The change elements order actions are produced by the following routing actions:
 
-NO CLIENT SIDE ACTION
-Send e-mail, Start SQL Query, Start program, Start predictive dialing trigger,
-Start recording, Interrupt recording
+@Change the response order@, #Change order@
 
+*Change the question order*
 
+<pre><code class="javascript">
+{
+    "action" : "changeQuestionOrder",
+    "order"  : [
+        {
+            "id"        : number,
+            "inputCode" : number,
+            "shortcut"  : string
+        }
+    ]
+}
+</code></pre>
 
+*Change the response order*
 
+<pre><code class="javascript">
+{
+    "action"   : "changeResponseOrder",
+    "question" : {
+        "id"        : number,
+        "inputCode" : number,
+        "shortcut"  : string
+    },
+    "order"   : [
+        {
+            "id"         : number,
+            "inputCode"  : number,
+            "entryCode"  : string
+        }
+    ]
+}
+</code></pre>
 
+*Remark:*
 
--------------
-Do not ask
-Only ask if
-Go to
-Go back to
-Go without saving
-Go to and mark as incomplete
-Set value
-Set value and hide
-Show message
-Change the response order
-Ignore responses
-Change order
-Make question invisible
-Set language
-Set charset
-Set current version
-Evaluate screen groups
-Send e-mail
-Start SQL Query
-Start program
-Start predictive dialing trigger
-Start recording
-Interrupt recording
-Select next conjoint card
+- The @order@ will content the full list of elements (questions/responses) in the correct order
+- The @inputCode@ of question is the code that suffix the input name (eg. 0 in the U0 or M0, L0...)
+- The @inputCode@ of responses is the value or the suffix that identify a question (eg. 1 in value="1", M0_1, R0_1 ...)
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h3. Information
+
+The information actions are produced by following routing actions:
+
+@Send e-mail@, @Start SQL Query@, @Start program@, @Start predictive dialing trigger@,
+@Start recording@, @Interrupt recording@
+
+<pre><code class="javascript">
+{
+    "action"  : "info",
+    "routing" : string, // See the list of possible routing below
+    "state"   : string, // "success" or "error"
+    "message" : string, // Optional message description
+}
+</code></pre>
+
+*Possible routing*
+
+- "sendEmail"
+- "startSQLQuery"
+- "startProgram"
+- "startPredictive"
+- "startRecording"
+- "stopRecording"
+
+*Remarks:*
+
+- For security reason, @message@ is produce in rare case and generic
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h2. Action=Validate
+
+*DRAFT*
+
+*TODO::COMPLETE THAT PART HERE*
+
+*Ideas:*
+
+- Having the possibility to validate the entire form
+- Having the possibility to validate specific questions (for loop)
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h1. Events
+
 
 
 
 "↑ Top of page ↑":#javascript--ajax--events
-
-*"&lt;&lt; Unit tests":Unit-Tests*
