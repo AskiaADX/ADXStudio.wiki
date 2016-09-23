@@ -14,6 +14,12 @@ In order to standardize the client side behaviour across ADX components, the fol
 ** "Description":#description
 ** "JsonFormat=bySection":#jsonformatbysection
 ** "Action=DoLiveRouting":#actiondoliverouting
+*** "Show / Hide":#show--hide
+*** "Post":#post
+*** "Set value":#set-value
+*** "Show message":#show-message
+*** "Change elements order":#change-elements-order
+*** "Information":#information
 ** "Action=Validate (DRAFT)":#actionvalidate
 # "Events":#events
 
