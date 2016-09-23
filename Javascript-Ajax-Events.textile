@@ -22,6 +22,19 @@ In order to standardize the client side behaviour across ADX components, the fol
 *** "Information":#information
 ** "Action=Validate (DRAFT)":#actionvalidate
 # "Events":#events
+** "Conventions":#conventions
+** "askiaAnswer":#askiaanswer
+** "askiaShowQuestion":#askiashowquestion
+** "askiaHideQuestion":#askiahidequestion
+** "askiaShowResponses":#askiashowresponses
+** "askiaHideResponses":#askiahideresponses
+** "askiaPost":#askiapost
+** "askiaSetValue":#askiasetvalue
+** "askiaShowMessage":#askiashowmessage
+** "askiaChangeQuestionsOrder":#askiachangequestionsorder
+** "askiaChangeResponsesOrder":#askiachangeresponsesorder
+** "askiaInfo":#askiainfo
+
 
 "↑ Top of page ↑":#javascript--ajax--events
 
@@ -523,5 +536,13 @@ h2. askiaChangeResponsesOrder
 
 "↑ Top of page ↑":#javascript--ajax--events
 
+h2. askiaInfo
+
+* *When:* An information is provided by live routing.
+* *Trigger by:* ADP component for each @info@ action of the live routing response.
+* *Listen by:* Doesn't necessary listen.
+* *Default action:* None.
+
+"↑ Top of page ↑":#javascript--ajax--events
 
 *"&lt;&lt; Unit tests":Unit-Tests*
