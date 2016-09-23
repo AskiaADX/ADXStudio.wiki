@@ -405,8 +405,8 @@ document.dispatchEvent(showQuestionEvent);
 
 *Remarks:*
 
-ADC may received events which *doesn't concern him*, he have to filter the action accordingly
-and *must avoid* the usage of @stopPropagation@, @stopImmediatePropagation@ or @preventDefault@ in such case.
+ADC may received events which *doesn't concern him*, action have to filter accordingly
+and the usage of the @stopPropagation@, @stopImmediatePropagation@ or @preventDefault@ *must be avoid* in this case.
 
 
 "↑ Top of page ↑":#javascript--ajax--events
