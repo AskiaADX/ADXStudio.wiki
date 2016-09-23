@@ -376,7 +376,38 @@ If there is no implementation, live routing *could possibly not be triggered* in
 
 *TODO::* ADXUtil or ADXStudio include a Javascript file in the default templates to manage the events of ADX projects.
 
-To avoid a clash with a possible future standard events or library events, all the recommended event name will be prefix by @askia@.
+h2. Conventions
+
+*Event name*
+
+To avoid a clash with a possible future standard events or library events, all the recommended event name are prefix by @askia@.
+
+*DOMElement behind events*
+
+All events are available on the @document@ element itself.
+
+Examples:
+
+<pre><code class="javascript">
+// Listen an event
+document.addEventListener("askiaShowQuestion", function (e) {
+
+});
+</code></pre>
+
+<pre><code class="javascript">
+// Trigger and event
+var showQuestionEvent = new CustomEvent("askiaShowQuestion", {
+    detail: : { id : 2, inputCode : 1, shortcut : "Q2"}
+});
+document.dispatchEvent(showQuestionEvent);
+</code></pre>
+
+*Remarks:*
+
+ADC may received events which *doesn't concern him*, he have to filter the action accordingly
+and *must avoid* the usage of @stopPropagation@, @stopImmediatePropagation@ or @preventDefault@ in such case.
+
 
 "↑ Top of page ↑":#javascript--ajax--events
 
