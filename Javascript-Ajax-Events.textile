@@ -222,11 +222,14 @@ The @set value@ action is produced by the following routing actions:
         "shortcut"  : string
     },
     value : {
-        "dateValue" : string, // Optional
-        "timeValue" : string  // Optional
+        "date"  : string, // Optional(1)
+        "value" : string  // Optional(2)
     }
 }
 </code></pre>
+
+(1) The date format used is in the form yyyy-MM-dd (eg. 2016-09-28)
+(2) The time format used is in the form HH:mm:ss (eg. 13:29:58)
 
 *For numeric questions*
 
@@ -384,10 +387,8 @@ h1. Events
 This section describe a *recommended* list of client side events to use (trigger and listen) on ADX projects,
 in order to manage the live routing.
 
-*IMPORTANT* None of the events described below are hard-coded. It's all managed by ADX projects.
+*IMPORTANT* NONE of the events described below are hard-coded. It's all managed by ADX projects.
 If there is no implementation, live routing *could possibly not be triggered* in the server side or *could possibly not generate* client side action.
-
-*TODO::* ADXUtil or ADXStudio include a Javascript file in the default templates to manage the events of ADX projects.
 
 h2. Conventions
 
