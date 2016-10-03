@@ -293,7 +293,7 @@ h3. Change elements order
 
 The change elements order actions are produced by the following routing actions:
 
-@Change the response order@, #Change order@
+@Change the response order@, @Change order@
 
 *Change the questions order*
 
@@ -332,7 +332,8 @@ The change elements order actions are produced by the following routing actions:
 
 *Remark:*
 
-- The @order@ will content the full list of elements (questions/responses) in the correct order
+- The @order@ will contains the full list of responses in the correct order
+- The @order@ will only contains the consecutive list of questions that changes
 - The @inputCode@ of question is the code that suffix the input name (eg. 0 in the U0 or M0, L0...)
 - The @inputCode@ of responses is the value or the suffix that identify a question (eg. 1 in value="1", M0_1, R0_1 ...)
 
