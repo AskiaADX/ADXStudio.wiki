@@ -166,9 +166,8 @@ The show/hide actions are produced by the following routing actions:
 h3. Post
 
 The current page should be reloaded or redirected.
-The post action is produced by the following routing actions:
+The @post@ action is produced by the following routing actions:
 
-@Go to@, @Go back to@, @Go without saving@, @Go to and mark as incomplete@,
 @Set language@, @Set charset@, @Set current version@, @Evaluate screen groups@, @Select next conjoint card@
 
 <pre><code class="javascript">
@@ -177,9 +176,6 @@ The post action is produced by the following routing actions:
 }
 </code></pre>
 
-*Remarks:*
-
-- If a @Go to@ like routing redirect to a question within the current page, the action could be @hideQuestion@
 
 "↑ Top of page ↑":#javascript--ajax--events
 
