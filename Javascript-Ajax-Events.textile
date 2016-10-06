@@ -15,7 +15,7 @@ In order to standardize the client side behaviour across ADX components, the fol
 ** "JsonFormat=bySection":#jsonformatbysection
 ** "Action=DoLiveRouting":#actiondoliverouting
 *** "Show / Hide":#show--hide
-*** "Post":#post
+*** "Reload":#reload
 *** "Set value":#set-value
 *** "Show message":#show-message
 *** "Change elements order":#change-elements-order
@@ -28,7 +28,7 @@ In order to standardize the client side behaviour across ADX components, the fol
 ** "askiaHideQuestion":#askiahidequestion
 ** "askiaShowResponses":#askiashowresponses
 ** "askiaHideResponses":#askiahideresponses
-** "askiaPost":#askiapost
+** "askiaReload":#askiareload
 ** "askiaSetValue":#askiasetvalue
 ** "askiaShowMessage":#askiashowmessage
 ** "askiaChangeQuestionsOrder":#askiachangequestionsorder
@@ -163,16 +163,16 @@ The show/hide actions are produced by the following routing actions:
 
 "↑ Top of page ↑":#javascript--ajax--events
 
-h3. Post
+h3. Reload
 
 The current page should be reloaded or redirected.
-The @post@ action is produced by the following routing actions:
+The @reload@ action is produced by the following routing actions:
 
 @Set language@, @Set charset@, @Set current version@, @Evaluate screen groups@, @Select next conjoint card@
 
 <pre><code class="javascript">
 {
-    "action" : "post"
+    "action" : "reload"
 }
 </code></pre>
 
@@ -345,7 +345,7 @@ The information actions are produced by following routing actions:
 <pre><code class="javascript">
 {
     "action"  : "info",
-    "routing" : string, // See the list of possible routing below
+    "routing" : string, // See the list of possible routing above
     "state"   : string, // "success" or "error"
     "message" : string, // Optional message description
 }
@@ -491,12 +491,12 @@ h2. askiaHideResponses
 
 "↑ Top of page ↑":#javascript--ajax--events
 
-h2. askiaPost
+h2. askiaReload
 
-* *When:* Post action is require by live routing.
-* *Trigger by:* ADP component for each @post@ action of the live routing response.
+* *When:* Reload action is require by live routing.
+* *Trigger by:* ADP component for each @reload@ action of the live routing response.
 * *Listen by:* Doesn't necessary listen.
-* *Default action:* The ADP should submit the current form.
+* *Default action:* The ADP should reload the current page.
 
 "↑ Top of page ↑":#javascript--ajax--events
 
