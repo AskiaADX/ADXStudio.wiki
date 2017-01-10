@@ -33,7 +33,7 @@ In order to standardize the client side behaviour across ADX components, the fol
 ** "askiaShowMessage":#askiashowmessage
 ** "askiaChangeQuestionsOrder":#askiachangequestionsorder
 ** "askiaChangeResponsesOrder":#askiachangeresponsesorder
-** "askiaSetLiveCaption":#askiasetliveCaption
+** "askiaSetLiveCaption":#askiasetlivecaption
 ** "askiaInfo":#askiainfo
 # "Code snippets":#code-snippets
 
