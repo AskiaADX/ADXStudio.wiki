@@ -34,7 +34,7 @@ In order to standardize the client side behaviour across ADX components, the fol
 ** "askiaShowMessage":#askiashowmessage
 ** "askiaChangeQuestionsOrder":#askiachangequestionsorder
 ** "askiaChangeResponsesOrder":#askiachangeresponsesorder
-** "askiaSetLiveCaption":#askiasetlivecaption
+** "askiaUpdateCaption":#askiaUpdateCaption
 ** "askiaInfo":#askiainfo
 # "Code snippets":#code-snippets
 
@@ -561,11 +561,11 @@ h2. askiaChangeResponsesOrder
 
 "↑ Top of page ↑":#javascript--ajax--events
 
-h2. askiaSetLiveCaption
+h2. askiaUpdateCaption
 * *When:* Whenever a refresh is done some captions might change (their class is askia-liveXX)
 * *Trigger by:* any change to the question.
-* *Listen by:* ADP  component
-* *Default action:* None. The ADP component should manage this event accordingly
+* *Listen by:* ADP component
+* *Default action:* The ADP component should manage this event accordingly
 
 "↑ Top of page ↑":#javascript--ajax--events
 
