@@ -19,6 +19,7 @@ In order to standardize the client side behaviour across ADX components, the fol
 *** "Set value":#set-value
 *** "Show message":#show-message
 *** "Change elements order":#change-elements-order
+*** "Update caption":#update-caption
 *** "Information":#information
 ** "Action=Validate (DRAFT)":#actionvalidate
 # "Events":#events
@@ -333,6 +334,27 @@ The change elements order actions are produced by the following routing actions:
 - The @order@ will only contains the consecutive list of questions that changes
 - The @inputCode@ of question is the code that suffix the input name (eg. 0 in the U0 or M0, L0...)
 - The @inputCode@ of responses is the value or the suffix that identify a question (eg. 1 in value="1", M0_1, R0_1 ...)
+
+"↑ Top of page ↑":#javascript--ajax--events
+
+h3. Update caption
+
+The 'update caption' action are produced by the `Live caption` propertiy on page label.
+
+
+*Update caption*
+
+<pre><code class="javascript">
+{
+    "action"   : "updateCaption",
+    "selector" : string, 
+    "caption"  : string
+}
+</code></pre>
+
+*Remarks:*
+
+-The selector is a CSS Class (prefix `.`) or and HTML identifier (prefix `#`).
 
 "↑ Top of page ↑":#javascript--ajax--events
 
