@@ -138,17 +138,17 @@ The show/hide actions are produced by the following routing actions:
 }
 </code></pre>
 
-*Show / hide responses*
+*Show responses*
 
 <pre><code class="javascript">
 {
-    "action"   : "showResponses", // or "hideResponses"
+    "action"   : "showResponses",
     "question" : {
         "id"        : number,
         "inputCode" : number,
         "shortcut"  : string
     },
-    "responses" : [
+    "order" : [
         {
             "id"         : number,
             "inputCode"  : number,
